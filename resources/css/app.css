@@ -1,0 +1,383 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@plugin "@tailwindcss/typography";
+
+/* ── CSS Variables ─────────────────────────────────────────── */
+:root {
+    --pink:   #FF8C00;
+    --cyan:   #FFD700;
+    --gold:   #FFD700;
+    --purple: #E91E8C;
+    --bg:     #08060F;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #08060F;
+    font-family: 'Raleway', sans-serif;
+    overflow-x: hidden;
+    color: #FFF8E7;
+}
+
+.glow-gold { text-shadow: 0 0 20px #FFD700; }
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #08060F; }
+::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 2px; }
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 10px var(--pink), 0 0 30px var(--pink), 0 0 80px rgba(255,140,0,0.5);
+    }
+    20%, 24%, 55% { opacity: 0.4; text-shadow: none; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-12px); }
+}
+
+@keyframes slide-up {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes marquee {
+    0%   { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+}
+
+@keyframes petal-drift {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg) scale(1); opacity: 0.9; }
+    100% { transform: translateY(-100vh) translateX(30px) rotate(180deg) scale(0); opacity: 0; }
+}
+
+@keyframes letter-in {
+    from { opacity: 0; transform: translateY(30px) rotateX(-90deg); }
+    to   { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+
+@keyframes glow-pulse-text {
+    0%, 100% { text-shadow: 0 0 10px var(--cyan), 0 0 20px var(--cyan); }
+    50%       { text-shadow: 0 0 20px var(--cyan), 0 0 50px var(--cyan), 0 0 80px rgba(255,215,0,0.6); }
+}
+
+@keyframes divine-glow {
+    0%, 100% { text-shadow: 0 0 12px var(--pink), 0 0 24px rgba(255,140,0,0.5); }
+    50%       { text-shadow: 0 0 24px var(--pink), 0 0 60px rgba(255,140,0,0.7), 0 0 100px rgba(255,140,0,0.3); }
+}
+
+@keyframes section-reveal-in {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flame-flicker {
+    0%, 100% { opacity: 1; transform: scaleY(1) translateX(0); }
+    25%       { opacity: 0.85; transform: scaleY(1.05) translateX(-1px); }
+    50%       { opacity: 0.95; transform: scaleY(0.97) translateX(1px); }
+    75%       { opacity: 0.9; transform: scaleY(1.03) translateX(-1px); }
+}
+
+/* ── Utility classes ───────────────────────────────────────── */
+.font-bebas    { font-family: 'Cinzel', serif; }
+.font-orbitron { font-family: 'Cinzel', serif; }
+.font-rajdhani { font-family: 'Raleway', sans-serif; }
+.font-raleway  { font-family: 'Raleway', sans-serif; }
+.font-cinzel   { font-family: 'Cinzel', serif; }
+.font-cormorant{ font-family: 'Cormorant Garamond', serif; }
+
+/* ── Top nav offset helper ─────────────────────────────────── */
+.page-top-offset { padding-top: 72px; }
+
+.animate-float       { animation: float 3s ease-in-out infinite; }
+.animate-flicker     { animation: flicker 4s infinite; }
+.animate-divine      { animation: divine-glow 2.5s ease-in-out infinite; }
+.animate-flame       { animation: flame-flicker 1.8s ease-in-out infinite; }
+.animate-slide-up    { animation: slide-up 0.7s ease forwards; }
+.animate-marquee     { animation: marquee 18s linear infinite; }
+.animate-particle    { animation: petal-drift linear infinite; }
+.animate-glow-cyan   { animation: glow-pulse-text 2s ease-in-out infinite; }
+
+/* ── Divine Card ───────────────────────────────────────────── */
+.neon-card {
+    background: rgba(255, 248, 231, 0.02);
+    border: 1px solid rgba(255, 140, 0, 0.2);
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+}
+.neon-card:hover {
+    border-color: var(--pink);
+    box-shadow: 0 0 20px rgba(255, 140, 0, 0.35), 0 0 60px rgba(255, 140, 0, 0.08),
+        inset 0 0 30px rgba(255, 140, 0, 0.04);
+    transform: translateY(-4px);
+}
+.neon-card-cyan:hover {
+    border-color: var(--cyan) !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4), 0 0 60px rgba(255, 215, 0, 0.1),
+        inset 0 0 30px rgba(255, 215, 0, 0.05) !important;
+}
+.neon-card-gold:hover {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4), 0 0 60px rgba(255, 215, 0, 0.1) !important;
+}
+.neon-card-purple:hover {
+    border-color: var(--purple) !important;
+    box-shadow: 0 0 20px rgba(233, 30, 140, 0.4), 0 0 60px rgba(233, 30, 140, 0.1) !important;
+}
+
+/* ── Sacred Button ─────────────────────────────────────────── */
+@keyframes btn-shimmer {
+    0%   { transform: translateX(-120%) skewX(-20deg); }
+    100% { transform: translateX(220%)  skewX(-20deg); }
+}
+
+.btn-neon {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 11px 28px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--pink);
+
+    /* corner color token — overridden per variant */
+    --corner-color: var(--pink);
+
+    /* layered background — subtle inner glow + transparent fill */
+    background: linear-gradient(135deg,
+        rgba(255,140,0,0.06) 0%,
+        rgba(255,140,0,0.02) 50%,
+        rgba(255,140,0,0.06) 100%
+    );
+
+    /* decorative double border via box-shadow + outline */
+    border: 1px solid rgba(255,140,0,0.55);
+    outline: 1px solid rgba(255,140,0,0.18);
+    outline-offset: 3px;
+    border-radius: 2px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,140,0,0.15),
+        inset 0 -1px 0 rgba(255,140,0,0.08),
+        0 0 12px rgba(255,140,0,0.12);
+
+    transition: color 0.3s, background 0.3s, box-shadow 0.3s, outline-color 0.3s;
+}
+
+/* corner ornaments — top-left + bottom-right via 4 background gradients */
+.btn-neon::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--corner-color), var(--corner-color)) top    left  no-repeat,
+        linear-gradient(var(--corner-color), var(--corner-color)) top    left  no-repeat,
+        linear-gradient(var(--corner-color), var(--corner-color)) bottom right no-repeat,
+        linear-gradient(var(--corner-color), var(--corner-color)) bottom right no-repeat;
+    background-size: 10px 2px, 2px 10px, 10px 2px, 2px 10px;
+    transition: background-size 0.3s ease;
+}
+
+/* diagonal shimmer sweep */
+.btn-neon::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -60%;
+    width: 40%; height: 100%;
+    background: linear-gradient(105deg,
+        transparent 20%,
+        rgba(255,248,231,0.18) 50%,
+        transparent 80%
+    );
+    transform: skewX(-20deg);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.btn-neon:hover::after {
+    opacity: 1;
+    animation: btn-shimmer 0.6s ease forwards;
+}
+
+.btn-neon:hover {
+    color: #FFF8E7;
+    background: linear-gradient(135deg,
+        rgba(255,140,0,0.18) 0%,
+        rgba(255,140,0,0.08) 50%,
+        rgba(255,140,0,0.18) 100%
+    );
+    border-color: var(--pink);
+    outline-color: rgba(255,140,0,0.35);
+    box-shadow:
+        inset 0 1px 0 rgba(255,140,0,0.25),
+        inset 0 -1px 0 rgba(255,140,0,0.1),
+        0 0 18px rgba(255,140,0,0.45),
+        0 0 40px rgba(255,140,0,0.18);
+}
+
+.btn-neon:hover::before {
+    background-size: 18px 2px, 2px 18px, 18px 2px, 2px 18px;
+}
+
+.btn-neon:active {
+    transform: scale(0.97);
+    box-shadow: 0 0 10px rgba(255,140,0,0.3);
+}
+
+/* ── Cyan / Gold variant ───── */
+.btn-neon-cyan {
+    color: var(--cyan);
+    border-color: rgba(255,215,0,0.55);
+    outline-color: rgba(255,215,0,0.18);
+    background: linear-gradient(135deg, rgba(255,215,0,0.06), rgba(255,215,0,0.02), rgba(255,215,0,0.06));
+    box-shadow: inset 0 1px 0 rgba(255,215,0,0.15), 0 0 12px rgba(255,215,0,0.1);
+}
+.btn-neon-cyan { --corner-color: var(--cyan); }
+.btn-neon-cyan:hover {
+    color: #FFF8E7 !important;
+    border-color: var(--cyan) !important;
+    background: linear-gradient(135deg, rgba(255,215,0,0.18), rgba(255,215,0,0.08), rgba(255,215,0,0.18)) !important;
+    outline-color: rgba(255,215,0,0.35) !important;
+    box-shadow: inset 0 1px 0 rgba(255,215,0,0.25), 0 0 18px rgba(255,215,0,0.5), 0 0 40px rgba(255,215,0,0.18) !important;
+}
+
+/* ── Gold variant ───── */
+.btn-neon-gold {
+    color: var(--gold);
+    border-color: rgba(255,215,0,0.55);
+    outline-color: rgba(255,215,0,0.18);
+    background: linear-gradient(135deg, rgba(255,215,0,0.06), rgba(255,215,0,0.02), rgba(255,215,0,0.06));
+}
+.btn-neon-gold { --corner-color: var(--gold); }
+.btn-neon-gold:hover {
+    color: #FFF8E7 !important;
+    border-color: var(--gold) !important;
+    background: linear-gradient(135deg, rgba(255,215,0,0.18), rgba(255,215,0,0.08), rgba(255,215,0,0.18)) !important;
+    box-shadow: 0 0 18px rgba(255,215,0,0.5), 0 0 40px rgba(255,215,0,0.18) !important;
+}
+
+/* ── Purple / Lotus variant ───── */
+.btn-neon-purple {
+    color: var(--purple);
+    border-color: rgba(233,30,140,0.55);
+    outline-color: rgba(233,30,140,0.18);
+    background: linear-gradient(135deg, rgba(233,30,140,0.06), rgba(233,30,140,0.02), rgba(233,30,140,0.06));
+}
+.btn-neon-purple { --corner-color: var(--purple); }
+.btn-neon-purple:hover {
+    color: #FFF8E7 !important;
+    border-color: var(--purple) !important;
+    background: linear-gradient(135deg, rgba(233,30,140,0.18), rgba(233,30,140,0.08), rgba(233,30,140,0.18)) !important;
+    box-shadow: 0 0 18px rgba(233,30,140,0.5), 0 0 40px rgba(233,30,140,0.18) !important;
+}
+
+/* ── Nav Item ──────────────────────────────────────────────── */
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 12px;
+    transition: all 0.3s;
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: rgba(255, 248, 231, 0.4);
+    background: none;
+    border: none;
+}
+.nav-item.active {
+    color: var(--cyan);
+    text-shadow: 0 0 10px var(--cyan);
+}
+.nav-item.active svg { filter: drop-shadow(0 0 6px var(--cyan)); }
+.nav-item:hover { color: rgba(255, 248, 231, 0.8); }
+
+/* ── Section Reveal ────────────────────────────────────────── */
+.section-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.section-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Mandala / Sacred Background ───────────────────────────── */
+.grid-bg {
+    background-image:
+        radial-gradient(circle, rgba(255,215,0,0.06) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,140,0,0.03) 1px, transparent 1px);
+    background-size: 40px 40px, 80px 80px;
+    background-position: 0 0, 20px 20px;
+}
+
+/* ── Letter animation ──────────────────────────────────────── */
+.letter-animate {
+    display: inline-block;
+    animation: letter-in 0.6s ease both;
+}
+
+/* ── Marquee ───────────────────────────────────────────────── */
+.marquee-wrap  { overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-block; animation: marquee 50s linear infinite; }
+
+/* ── Petal Particle ────────────────────────────────────────── */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: petal-drift linear infinite;
+}
+
+/* ── Timeline ──────────────────────────────────────────────── */
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--pink), var(--cyan), var(--purple), transparent);
+    transform: translateX(-50%);
+}
+@media (max-width: 768px) {
+    .timeline-line { left: 20px; }
+}
+
+/* ── Sacred Input ──────────────────────────────────────────── */
+.neon-input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Raleway', sans-serif;
+    background: rgba(255, 248, 231, 0.03);
+    border: 1px solid rgba(233, 30, 140, 0.2);
+    color: #FFF8E7;
+    outline: none;
+    transition: all 0.3s;
+}
+.neon-input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 15px rgba(233, 30, 140, 0.2);
+}
+.neon-input::placeholder { color: rgba(255, 248, 231, 0.3); }
