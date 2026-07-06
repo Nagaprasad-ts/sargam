@@ -1,8 +1,10 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Home, Info, Calendar, Mail, FileText, Menu, X, ChevronRight, Instagram, Facebook, Youtube, Linkedin, Twitter } from 'lucide-react';
+import { Home, Info, Calendar, Mail, FileText, Star, Menu, X, ChevronRight, Instagram, Facebook, Youtube, Linkedin, Twitter } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import type { CSSProperties } from 'react';
 import React from 'react';
 import { useState, useEffect } from 'react';
+import Button from '@/components/ui/Button';
 
 interface LayoutProps { children: React.ReactNode; }
 
@@ -12,6 +14,7 @@ const NAV_ITEMS = [
     { href: '/events',   label: 'Events',   Icon: Calendar },
     { href: '/contact',  label: 'Contact',  Icon: Mail     },
     { href: '/brochure', label: 'Brochure', Icon: FileText },
+    { href: '/sponsors', label: 'Sponsors', Icon: Star     },
 ];
 
 const PARTICLE_DATA = Array.from({ length: 18 }, (_, i) => ({
@@ -27,11 +30,18 @@ function Particles() {
     return (
         <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
             {PARTICLE_DATA.map((p) => (
-                <div key={p.id} className="particle" style={{
-                    width: p.size, height: p.size, left: `${p.left}%`, bottom: '-10px',
-                    background: p.color, boxShadow: `0 0 ${p.size * 3}px ${p.color}`,
-                    animationDuration: `${p.duration}s`, animationDelay: `${p.delay}s`,
-                }} />
+                <div
+                    key={p.id}
+                    className="particle bottom-[-10px] w-[var(--p-size)] h-[var(--p-size)] left-[var(--p-left)] bg-[color:var(--p-color)] shadow-[0_0_var(--p-glow)_var(--p-color)] [animation-duration:var(--p-duration)] [animation-delay:var(--p-delay)]"
+                    style={{
+                        '--p-size': `${p.size}px`,
+                        '--p-left': `${p.left}%`,
+                        '--p-color': p.color,
+                        '--p-glow': `${p.size * 3}px`,
+                        '--p-duration': `${p.duration}s`,
+                        '--p-delay': `${p.delay}s`,
+                    } as CSSProperties}
+                />
             ))}
         </div>
     );
@@ -79,7 +89,7 @@ const SOCIAL_LINKS = [
 
 const NAV_LOGOS = [
     { src: '/images/nhc-white.png',   alt: 'New Horizon College',                cls: 'w-[78px] md:w-[148px] max-h-9 md:max-h-11' },
-    { src: '/images/nhce-white.png',  alt: 'New Horizon College of Engineering', cls: 'w-[58px] md:w-[108px] max-h-9 md:max-h-11' },
+    { src: '/images/nhce-white.png',  alt: 'New Horizon College of Engineering', cls: 'w-[78px] md:w-[148px] max-h-9 md:max-h-13' },
     { src: '/images/nhpuc-white.png', alt: 'New Horizon Pre University',         cls: 'w-[78px] md:w-[158px] max-h-9 md:max-h-11' },
 ];
 
@@ -121,14 +131,7 @@ function NavBar() {
         <>
             {/* ── Top Bar ─────────────────────────────────────── */}
             <nav
-                className="fixed top-0 left-0 right-0 z-50"
-                style={{
-                    background: 'rgba(8,6,15,0.88)',
-                    backdropFilter: 'blur(20px)',
-                    WebkitBackdropFilter: 'blur(20px)',
-                    borderBottom: '1px solid rgba(255,215,0,0.12)',
-                    boxShadow: '0 4px 30px rgba(0,0,0,0.5)',
-                }}
+                className="fixed top-0 left-0 right-0 z-50 bg-[rgba(8,6,15,0.88)] backdrop-blur-[20px] [-webkit-backdrop-filter:blur(20px)] border-b border-[rgba(255,215,0,0.12)] shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
             >
                 <div className="mx-auto flex max-w-full items-center justify-between px-5 py-3">
 
@@ -136,13 +139,13 @@ function NavBar() {
                     <Link href="/" className="flex items-center min-w-0" onClick={() => setOpen(false)}>
 
                         {/* ── Mobile: one logo at a time, slides in from left ── */}
-                        <div className="md:hidden" style={{ width: 160, height: 44, position: 'relative', overflow: 'hidden' }}>
+                        <div className="md:hidden relative overflow-hidden w-[160px] h-[44px]">
                             <AnimatePresence mode="wait">
                                 <motion.img
                                     key={logoIndex}
                                     src={NAV_LOGOS[logoIndex].src}
                                     alt={NAV_LOGOS[logoIndex].alt}
-                                    className="h-full w-auto max-w-[160px] object-contain absolute top-0 left-0"
+                                    className="h-full w-auto max-w-40 object-contain absolute top-0 left-0"
                                     initial={{ opacity: 0, x: -28 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     exit={{ opacity: 0, x: 28 }}
@@ -165,8 +168,7 @@ function NavBar() {
                                 <React.Fragment key={src}>
                                     {i > 0 && (
                                         <motion.div
-                                            className="shrink-0 w-px self-stretch"
-                                            style={{ background: 'rgba(255,215,0,0.18)' }}
+                                            className="shrink-0 w-px self-stretch bg-[rgba(255,215,0,0.18)]"
                                             variants={{
                                                 hidden:  { opacity: 0, scaleY: 0 },
                                                 visible: { opacity: 1, scaleY: 1, transition: { duration: 0.35 } },
@@ -195,13 +197,9 @@ function NavBar() {
                             transition={{ type: 'spring', damping: 20, stiffness: 220, delay: 0.45 }}
                             className="hidden md:block"
                         >
-                            <Link
-                                href="/events"
-                                className="btn-neon inline-flex items-center gap-2"
-                                style={{ padding: '7px 18px', fontSize: 11 }}
-                            >
+                            <Button href="/events" size="none" className="px-[18px] py-[7px] text-[11px]">
                                 Register Now →
-                            </Link>
+                            </Button>
                         </motion.div>
 
                         {/* Hamburger */}
@@ -211,11 +209,7 @@ function NavBar() {
                             transition={{ type: 'spring', damping: 20, stiffness: 220, delay: 0.58 }}
                         >
                         <motion.button
-                            className="flex items-center justify-center w-10 h-10 rounded-lg"
-                            style={{
-                                color: '#FFF8E7',
-                                border: '1px solid rgba(255,140,0,0.25)',
-                            }}
+                            className="flex items-center justify-center w-10 h-10 rounded-lg text-[#FFF8E7] border border-[rgba(255,140,0,0.25)] cursor-pointer"
                             animate={{ background: open ? 'rgba(255,140,0,0.15)' : 'rgba(0,0,0,0)' }}
                             transition={{ duration: 0.2 }}
                             onClick={() => setOpen(o => !o)}
@@ -224,7 +218,7 @@ function NavBar() {
                             <motion.span
                                 animate={{ rotate: open ? 90 : 0 }}
                                 transition={{ type: 'spring', damping: 18, stiffness: 260 }}
-                                style={{ display: 'flex' }}
+                                className="flex"
                             >
                                 <AnimatePresence mode="wait" initial={false}>
                                     {open
@@ -258,8 +252,7 @@ function NavBar() {
                         <motion.div
                             key="backdrop"
                             onClick={() => setOpen(false)}
-                            className="fixed inset-0 z-55 cursor-pointer"
-                            style={{ background: 'rgba(0,0,0,0.65)' }}
+                            className="fixed inset-0 z-55 cursor-pointer bg-[rgba(0,0,0,0.65)]"
                             variants={backdropVariants}
                             initial="hidden"
                             animate="visible"
@@ -275,13 +268,10 @@ function NavBar() {
                                 'fixed top-0 bottom-0 z-60 flex flex-col',
                                 'w-75 md:w-85',
                                 isDesktop ? 'right-0' : 'left-0',
+                                'bg-[rgba(8,6,15,0.97)] shadow-[0_0_80px_rgba(0,0,0,0.9)]',
+                                !isDesktop ? 'border-r border-[rgba(255,215,0,0.1)]' : '',
+                                isDesktop ? 'border-l border-[rgba(255,215,0,0.1)]' : '',
                             ].join(' ')}
-                            style={{
-                                background: 'rgba(8,6,15,0.97)',
-                                borderRight: !isDesktop ? '1px solid rgba(255,215,0,0.1)' : 'none',
-                                borderLeft:  isDesktop  ? '1px solid rgba(255,215,0,0.1)' : 'none',
-                                boxShadow: '0 0 80px rgba(0,0,0,0.9)',
-                            }}
                             custom={isDesktop}
                             variants={sidebarVariants}
                             initial="hidden"
@@ -289,19 +279,13 @@ function NavBar() {
                             exit="exit"
                         >
                             {/* Sidebar header */}
-                            <div className="flex items-center justify-between px-6 py-5"
-                                style={{ borderBottom: '1px solid rgba(255,215,0,0.1)' }}>
+                            <div className="flex items-center justify-between px-6 py-5 border-b border-[rgba(255,215,0,0.1)]">
                                 <Link href="/" onClick={() => setOpen(false)} className="flex flex-col leading-none">
                                     <img src='/images/sargam-logo.png' alt='SARGAM 2025' className='w-48'/>
                                 </Link>
                                 <motion.button
                                     onClick={() => setOpen(false)}
-                                    className="flex items-center justify-center w-9 h-9 rounded-lg"
-                                    style={{
-                                        color: '#FFF8E7',
-                                        border: '1px solid rgba(255,140,0,0.2)',
-                                        background: 'rgba(255,140,0,0.06)',
-                                    }}
+                                    className="flex items-center justify-center w-9 h-9 rounded-lg text-[#FFF8E7] border border-[rgba(255,140,0,0.2)] bg-[rgba(255,140,0,0.06)] cursor-pointer"
                                     whileHover={{ scale: 1.1, background: 'rgba(255,140,0,0.14)' }}
                                     whileTap={{ scale: 0.92 }}
                                     aria-label="Close menu"
@@ -311,14 +295,10 @@ function NavBar() {
                             </div>
 
                             {/* Ornamental accent line */}
-                            <div className="mx-6 h-px"
-                                style={{ background: 'linear-gradient(to right, #FF8C00, #FFD700, #E91E8C, transparent)' }} />
+                            <div className="mx-6 h-px bg-[linear-gradient(to_right,#FF8C00,#FFD700,#E91E8C,transparent)]" />
 
                             {/* Nav items */}
                             <nav className="flex-1 overflow-y-auto px-4 py-6">
-                                <p className="font-bebas text-[8px] lowercase tracking-[5px] text-[#FFF8E7]/25 px-3 mb-3">
-                                    Navigation
-                                </p>
                                 <motion.ul
                                     className="space-y-1"
                                     variants={listVariants}
@@ -332,32 +312,19 @@ function NavBar() {
                                                 <Link
                                                     href={href}
                                                     onClick={() => setOpen(false)}
-                                                    className="group flex items-center gap-4 px-4 py-3.5 rounded-xl transition-colors duration-200"
-                                                    style={{
-                                                        color: active ? '#FF8C00' : 'rgba(255,248,231,0.55)',
-                                                        background: active ? 'rgba(255,140,0,0.1)' : 'transparent',
-                                                        borderLeft: active ? '2px solid #FF8C00' : '2px solid transparent',
-                                                    }}
-                                                    onMouseEnter={e => {
-                                                        if (active) return;
-                                                        const el = e.currentTarget as HTMLAnchorElement;
-                                                        el.style.color = 'rgba(255,248,231,0.85)';
-                                                        el.style.background = 'rgba(255,255,255,0.04)';
-                                                    }}
-                                                    onMouseLeave={e => {
-                                                        if (active) return;
-                                                        const el = e.currentTarget as HTMLAnchorElement;
-                                                        el.style.color = 'rgba(255,248,231,0.55)';
-                                                        el.style.background = 'transparent';
-                                                    }}
+                                                    className={[
+                                                        'group flex items-center gap-4 px-4 py-3.5 rounded-xl transition-colors duration-200 border-l-2',
+                                                        active
+                                                            ? 'text-[#FF8C00] bg-[rgba(255,140,0,0.1)] border-l-[#FF8C00]'
+                                                            : 'text-[rgba(255,248,231,0.8)] bg-transparent border-l-transparent hover:text-[#FFF8E7] hover:bg-[rgba(255,255,255,0.04)]',
+                                                    ].join(' ')}
                                                 >
                                                     <Icon size={17} strokeWidth={active ? 2.5 : 1.8} className="shrink-0" />
-                                                    <span className="font-bebas text-[11px] lowercase tracking-widest flex-1">
+                                                    <span className="font-cinzel text-[11px] lowercase tracking-widest flex-1">
                                                         {label}
                                                     </span>
                                                     {active
-                                                        ? <span className="w-1.5 h-1.5 rounded-full shrink-0"
-                                                            style={{ background: '#FF8C00', boxShadow: '0 0 6px #FF8C00' }} />
+                                                        ? <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-[#FF8C00] shadow-[0_0_6px_#FF8C00]" />
                                                         : <ChevronRight size={13} className="shrink-0 opacity-0 group-hover:opacity-30 transition-opacity" />
                                                     }
                                                 </Link>
@@ -369,22 +336,22 @@ function NavBar() {
 
                             {/* Sidebar footer CTA */}
                             <motion.div
-                                className="px-5 py-6"
-                                style={{ borderTop: '1px solid rgba(255,215,0,0.08)' }}
+                                className="px-5 py-6 border-t border-[rgba(255,215,0,0.08)]"
                                 initial={{ opacity: 0, y: 12 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.32, duration: 0.3 }}
                             >
-                                <Link
+                                <Button
                                     href="/events"
                                     onClick={() => setOpen(false)}
-                                    className="btn-neon block text-center w-full"
-                                    style={{ padding: '13px 20px', fontSize: 12, letterSpacing: 3 }}
+                                    size="none"
+                                    display="block"
+                                    className="px-[20px] py-[13px] text-[12px] tracking-[3px]"
                                 >
                                     Register Now →
-                                </Link>
-                                <p className="font-bebas text-[7px] lowercase tracking-[3px] text-center text-[#FFF8E7]/25 mt-4">
-                                    21 & 22 November 2026 · NHCE · Bengaluru
+                                </Button>
+                                <p className="font-cinzel text-[9px] lowercase tracking-[3px] text-center text-[#FFF8E7]/80 mt-4">
+                                    21 & 22 November 2026 · NHCE
                                 </p>
                             </motion.div>
                         </motion.aside>
@@ -397,15 +364,14 @@ function NavBar() {
 
 export default function Layout({ children }: LayoutProps) {
     return (
-        <div className="relative min-h-screen" style={{ background: '#08060F', color: '#FFF8E7' }}>
+        <div className="relative min-h-screen bg-[#08060F] text-[#FFF8E7]">
             <Particles />
             <NavBar />
             <main className="relative z-10">{children}</main>
 
             {/* ── Footer ─────────────────────────────────────── */}
             <motion.footer
-                className="relative z-10 border-t py-10 text-center overflow-hidden"
-                style={{ borderColor: 'rgba(255,215,0,0.08)', background: 'rgba(255,140,0,0.02)' }}
+                className="relative z-10 border-t py-10 text-center overflow-hidden border-[rgba(255,215,0,0.08)] bg-[rgba(255,140,0,0.02)]"
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
@@ -413,12 +379,11 @@ export default function Layout({ children }: LayoutProps) {
             >
                 {/* Ambient glow that blooms in */}
                 <motion.div
-                    className="absolute inset-0 pointer-events-none"
+                    className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(255,140,0,0.06),transparent)]"
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ delay: 0.25, duration: 0.8 }}
-                    style={{ background: 'radial-gradient(ellipse 60% 80% at 50% 100%, rgba(255,140,0,0.06), transparent)' }}
                 />
 
                 {/* Divider — lines expand outward */}
@@ -430,19 +395,17 @@ export default function Layout({ children }: LayoutProps) {
                     variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1, delayChildren: 0.15 } } }}
                 >
                     <motion.div
-                        className="h-px w-16"
-                        style={{ background: 'linear-gradient(to left, #FF8C00, transparent)' }}
+                        className="h-px w-16 bg-[linear-gradient(to_left,#FF8C00,transparent)]"
                         variants={{ hidden: { scaleX: 0, originX: 1 }, visible: { scaleX: 1, transition: { duration: 0.5 } } }}
                     />
                     <motion.span
-                        style={{ color: '#FFD700', fontSize: 18 }}
+                        className="text-[#FFD700] text-[18px]"
                         variants={{ hidden: { opacity: 0, scale: 0.4, rotate: -90 }, visible: { opacity: 1, scale: 1, rotate: 0, transition: { type: 'spring', damping: 14, stiffness: 200 } } }}
                     >
                         ✦
                     </motion.span>
                     <motion.div
-                        className="h-px w-16"
-                        style={{ background: 'linear-gradient(to right, #FF8C00, transparent)' }}
+                        className="h-px w-16 bg-[linear-gradient(to_right,#FF8C00,transparent)]"
                         variants={{ hidden: { scaleX: 0, originX: 0 }, visible: { scaleX: 1, transition: { duration: 0.5 } } }}
                     />
                 </motion.div>
@@ -456,20 +419,19 @@ export default function Layout({ children }: LayoutProps) {
                     variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12, delayChildren: 0.3 } } }}
                 >
                     <motion.p
-                        className="font-bebas mb-1 text-3xl tracking-[6px] text-[#FF8C00]"
-                        style={{ textShadow: '0 0 15px rgba(255,140,0,0.5)' }}
+                        className="font-cinzel mb-1 text-3xl tracking-[6px] text-[#FF8C00] [text-shadow:0_0_15px_rgba(255,140,0,0.5)]"
                         variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', damping: 20, stiffness: 200 } } }}
                     >
                         SARGAM 2026
                     </motion.p>
                     <motion.p
-                        className="font-bebas text-[9px] tracking-[4px] text-[#FFF8E7]/40 mb-3"
+                        className="font-cinzel text-[9px] tracking-[4px] text-[#FFF8E7]/70 mb-3"
                         variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', damping: 20, stiffness: 200 } } }}
                     >
                         MAHADEVI EDITION
                     </motion.p>
                     <motion.p
-                        className="font-rajdhani text-[13px] tracking-[2px] text-[#FFF8E7]/30"
+                        className="font-raleway text-[13px] tracking-[2px] text-[#FFF8E7]/60"
                         variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', damping: 20, stiffness: 200 } } }}
                     >
                         NEW HORIZON COLLEGE OF ENGINEERING · BENGALURU
@@ -487,12 +449,7 @@ export default function Layout({ children }: LayoutProps) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={label}
-                                className="flex items-center justify-center w-9 h-9 rounded-full"
-                                style={{
-                                    border: '1px solid rgba(255,215,0,0.15)',
-                                    color: 'rgba(255,215,0,0.4)',
-                                    background: 'rgba(255,215,0,0.03)',
-                                }}
+                                className="flex items-center justify-center w-9 h-9 rounded-full border border-[rgba(255,215,0,0.15)] text-[rgba(255,215,0,0.4)] bg-[rgba(255,215,0,0.03)]"
                                 whileHover={{
                                     borderColor: 'rgba(255,215,0,0.55)',
                                     color: '#FFD700',
@@ -509,8 +466,7 @@ export default function Layout({ children }: LayoutProps) {
 
                     {/* Copyright */}
                     <motion.p
-                        className="font-rajdhani text-[10px] tracking-[2px] mt-5"
-                        style={{ color: 'rgba(255,248,231,0.18)' }}
+                        className="font-raleway text-[10px] tracking-[2px] mt-5 text-[rgba(255,248,231,0.45)]"
                         variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.5 } } }}
                     >
                         © 2026 Sargam · New Horizon College of Engineering · All rights reserved

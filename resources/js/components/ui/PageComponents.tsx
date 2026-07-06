@@ -4,6 +4,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 import { useRef, useEffect, useState } from 'react';
+import type { CSSProperties } from 'react';
 
 /* ─── useReveal hook ─────────────────────────────────────────── */
 export function useReveal(delay = 0) {
@@ -38,47 +39,17 @@ export function SectionHeader({
     accentColor: string;
 }) {
     return (
-        <div style={{ marginBottom: 36 }}>
-            <p
-                style={{
-                    fontFamily: "'Cinzel', serif",
-                    fontSize: 11,
-                    letterSpacing: 6,
-                    color: eyebrowColor,
-                    opacity: 0.8,
-                    textTransform: 'uppercase',
-                    marginBottom: 8,
-                }}
-            >
+        <div className="mb-9" style={{ '--eyebrow-color': eyebrowColor, '--accent-color': accentColor } as CSSProperties}>
+            <p className="font-cinzel text-[11px] tracking-[6px] uppercase mb-2 opacity-80 text-[color:var(--eyebrow-color)]">
                 {eyebrow}
             </p>
-            <h2
-                style={{
-                    fontFamily: "'Cinzel Decorative', serif",
-                    fontSize: 'clamp(40px, 6vw, 64px)',
-                    letterSpacing: 3,
-                    color: '#FFF8E7',
-                    lineHeight: 1,
-                }}
-            >
+            <h2 className="font-['Cinzel_Decorative',serif] text-[clamp(40px,6vw,64px)] tracking-[3px] leading-none text-[#FFF8E7]">
                 {title}{' '}
-                <span
-                    style={{
-                        color: accentColor,
-                        textShadow: `0 0 22px ${accentColor}80`,
-                    }}
-                >
+                <span className="text-[color:var(--accent-color)] [text-shadow:0_0_22px_color-mix(in_srgb,var(--accent-color)_50%,transparent)]">
                     {accent}
                 </span>
             </h2>
-            <div
-                style={{
-                    marginTop: 14,
-                    height: 1,
-                    background: `linear-gradient(to right, ${accentColor}, transparent)`,
-                    maxWidth: 420,
-                }}
-            />
+            <div className="mt-3.5 h-px max-w-[420px] bg-[linear-gradient(to_right,var(--accent-color),transparent)]" />
         </div>
     );
 }
@@ -86,38 +57,10 @@ export function SectionHeader({
 /* ─── NeonDivider (Divine Divider) ───────────────────────────── */
 export function NeonDivider({ color }: { color: string }) {
     return (
-        <div
-            style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12,
-                margin: '18px auto',
-                maxWidth: 220,
-            }}
-        >
-            <div
-                style={{
-                    flex: 1,
-                    height: 1,
-                    background: `linear-gradient(to left, ${color}, transparent)`,
-                }}
-            />
-            <div
-                style={{
-                    width: 6,
-                    height: 6,
-                    borderRadius: '50%',
-                    background: color,
-                    boxShadow: `0 0 14px ${color}`,
-                }}
-            />
-            <div
-                style={{
-                    flex: 1,
-                    height: 1,
-                    background: `linear-gradient(to right, ${color}, transparent)`,
-                }}
-            />
+        <div className="flex items-center gap-3 my-[18px] mx-auto max-w-[220px]" style={{ '--color': color } as CSSProperties}>
+            <div className="flex-1 h-px bg-[linear-gradient(to_left,var(--color),transparent)]" />
+            <div className="w-1.5 h-1.5 rounded-full bg-[color:var(--color)] shadow-[0_0_14px_var(--color)]" />
+            <div className="flex-1 h-px bg-[linear-gradient(to_right,var(--color),transparent)]" />
         </div>
     );
 }
@@ -125,17 +68,7 @@ export function NeonDivider({ color }: { color: string }) {
 /* ─── MetaItem ───────────────────────────────────────────────── */
 export function MetaItem({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
     return (
-        <span
-            style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                color: 'rgba(255,248,231,0.7)',
-                fontSize: 14,
-                fontFamily: "'Raleway', sans-serif",
-                fontWeight: 500,
-            }}
-        >
+        <span className="inline-flex items-center gap-1.5 font-raleway font-medium text-sm text-[rgba(255,248,231,0.7)]">
             {icon}
             {children}
         </span>
@@ -158,21 +91,11 @@ export function NeonInput({
 }) {
     const [focused, setFocused] = useState(false);
 
-    const base: React.CSSProperties = {
-        width: '100%',
-        padding: '14px 18px',
-        borderRadius: 10,
-        fontSize: 16,
-        fontFamily: "'Raleway', sans-serif",
-        fontWeight: 500,
-        background: 'rgba(255,248,231,0.03)',
-        border: `1px solid ${focused ? '#E91E8C' : 'rgba(233,30,140,0.25)'}`,
-        color: '#FFF8E7',
-        outline: 'none',
-        boxShadow: focused ? '0 0 14px rgba(233,30,140,0.25)' : 'none',
-        transition: 'border-color .2s, box-shadow .2s',
-        resize: rows ? 'vertical' : 'none',
-    };
+    const baseClass = `w-full px-[18px] py-3.5 rounded-[10px] text-base font-raleway font-medium bg-[rgba(255,248,231,0.03)] text-[#FFF8E7] outline-none transition-[border-color,box-shadow] duration-200 border ${
+        focused
+            ? 'border-[#E91E8C] shadow-[0_0_14px_rgba(233,30,140,0.25)]'
+            : 'border-[rgba(233,30,140,0.25)] shadow-none'
+    } ${rows ? 'resize-y' : 'resize-none'}`;
 
     if (rows) {
         return (
@@ -183,7 +106,7 @@ export function NeonInput({
                 onChange={e => onChange(e.target.value)}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
-                style={base}
+                className={baseClass}
             />
         );
     }
@@ -195,7 +118,7 @@ export function NeonInput({
             onChange={e => onChange(e.target.value)}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
-            style={base}
+            className={baseClass}
         />
     );
 }
@@ -211,30 +134,13 @@ export function InfoCard({
     value: string;
 }) {
     return (
-        <div className='flex items-start rounded-xl p-5 gap-4' style={{
-            border: '1px solid rgba(255,140,0,0.2)',
-            background: 'rgba(255,140,0,0.05)',
-        }}>
-            <span style={{ fontSize: 24, marginTop: 2 }}>{icon}</span>
+        <div className="flex items-start rounded-xl p-5 gap-4 border border-[rgba(255,140,0,0.2)] bg-[rgba(255,140,0,0.05)]">
+            <span className="text-2xl mt-0.5">{icon}</span>
             <div>
-                <p style={{
-                    fontFamily: "'Cinzel', serif",
-                    fontSize: 12,
-                    fontWeight: 600,
-                    color: '#FF8C00',
-                    marginBottom: 8,
-                    textTransform: 'uppercase',
-                    letterSpacing: 3,
-                }}>
+                <p className="font-cinzel text-xs font-semibold mb-2 uppercase tracking-[3px] text-[#FF8C00]">
                     {label}
                 </p>
-                <p style={{
-                    fontFamily: "'Raleway', sans-serif",
-                    fontSize: 15,
-                    fontWeight: 500,
-                    color: 'rgba(255,248,231,0.8)',
-                    lineHeight: 1.6,
-                }}>
+                <p className="font-raleway text-[15px] font-medium leading-relaxed text-[rgba(255,248,231,0.8)]">
                     {value}
                 </p>
             </div>
@@ -245,39 +151,11 @@ export function InfoCard({
 /* ─── TeamMemberCard ─────────────────────────────────────────── */
 export function TeamMemberCard({ name, phone }: { name: string; phone: string }) {
     return (
-        <div
-            style={{
-                background: 'rgba(255,215,0,0.04)',
-                border: '1px solid rgba(255,215,0,0.15)',
-                borderRadius: 12,
-                padding: '16px 18px',
-                transition: 'background .2s, border-color .2s',
-                cursor: 'default',
-            }}
-            onMouseEnter={e => {
-                (e.currentTarget as HTMLDivElement).style.background = 'rgba(255,215,0,0.09)';
-                (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(255,215,0,0.4)';
-            }}
-            onMouseLeave={e => {
-                (e.currentTarget as HTMLDivElement).style.background = 'rgba(255,215,0,0.04)';
-                (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(255,215,0,0.15)';
-            }}
-        >
-            <p style={{
-                fontFamily: "'Raleway', sans-serif",
-                fontWeight: 700,
-                fontSize: 16,
-                color: '#FFF8E7',
-                marginBottom: 4,
-            }}>
+        <div className="rounded-xl px-[18px] py-4 cursor-default transition-colors duration-200 bg-[rgba(255,215,0,0.04)] border border-[rgba(255,215,0,0.15)] hover:bg-[rgba(255,215,0,0.09)] hover:border-[rgba(255,215,0,0.4)]">
+            <p className="font-raleway font-bold text-base mb-1 text-[#FFF8E7]">
                 {name}
             </p>
-            <p style={{
-                fontSize: 14,
-                color: 'rgba(255,215,0,0.85)',
-                fontFamily: "'Raleway', sans-serif",
-                fontWeight: 500,
-            }}>
+            <p className="font-raleway font-medium text-sm text-[rgba(255,215,0,0.85)]">
                 {phone}
             </p>
         </div>
@@ -296,49 +174,19 @@ export function CoordinatorCard({
 }) {
     return (
         <div
-            style={{
-                background: `${color}08`,
-                border: `1px solid ${color}28`,
-                borderRadius: 14,
-                padding: '20px 22px',
-                transition: 'transform .2s, box-shadow .2s',
-            }}
-            onMouseEnter={e => {
-                (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-3px)';
-                (e.currentTarget as HTMLDivElement).style.boxShadow = `0 6px 28px ${color}28`;
-            }}
-            onMouseLeave={e => {
-                (e.currentTarget as HTMLDivElement).style.transform = 'translateY(0)';
-                (e.currentTarget as HTMLDivElement).style.boxShadow = 'none';
-            }}
+            className="rounded-2xl px-[22px] py-5 transition-[transform,box-shadow] duration-200 bg-[color:color-mix(in_srgb,var(--color)_3%,transparent)] border border-[color:color-mix(in_srgb,var(--color)_16%,transparent)] hover:-translate-y-[3px] hover:shadow-[0_6px_28px_color-mix(in_srgb,var(--color)_16%,transparent)]"
+            style={{ '--color': color } as CSSProperties}
         >
-            <p
-                style={{
-                    fontFamily: "'Cinzel Decorative', serif",
-                    fontSize: 15,
-                    letterSpacing: 1,
-                    color,
-                    textShadow: `0 0 10px ${color}70`,
-                    marginBottom: 12,
-                }}
-            >
+            <p className="font-['Cinzel_Decorative',serif] text-[15px] tracking-[1px] mb-3 text-[color:var(--color)] [text-shadow:0_0_10px_color-mix(in_srgb,var(--color)_44%,transparent)]">
                 {event}
             </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div className="flex flex-col gap-1.5">
                 {coords.map((c, i) => (
                     <p
                         key={i}
-                        style={{
-                            fontSize: 14,
-                            color: 'rgba(255,248,231,0.75)',
-                            fontFamily: "'Raleway', sans-serif",
-                            fontWeight: 500,
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 6,
-                        }}
+                        className="flex items-center gap-1.5 font-raleway font-medium text-sm text-[rgba(255,248,231,0.75)]"
                     >
-                        <span style={{ fontSize: 13 }}>📞</span>
+                        <span className="text-[13px]">📞</span>
                         {c}
                     </p>
                 ))}
@@ -350,20 +198,10 @@ export function CoordinatorCard({
 /* ─── PhoneContact ───────────────────────────────────────────── */
 export function PhoneContact({ name, phone }: { name: string; phone: string }) {
     return (
-        <p
-            style={{
-                fontSize: 15,
-                color: 'rgba(255,248,231,0.7)',
-                fontFamily: "'Raleway', sans-serif",
-                fontWeight: 500,
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-            }}
-        >
+        <p className="flex items-center gap-2 font-raleway font-medium text-[15px] text-[rgba(255,248,231,0.7)]">
             <span>📞</span>
-            <span style={{ color: 'rgba(255,248,231,0.9)' }}>{name}:</span>
-            <span style={{ color: 'rgba(255,215,0,0.85)' }}>{phone}</span>
+            <span className="text-[rgba(255,248,231,0.9)]">{name}:</span>
+            <span className="text-[rgba(255,215,0,0.85)]">{phone}</span>
         </p>
     );
 }

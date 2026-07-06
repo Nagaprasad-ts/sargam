@@ -1,6 +1,9 @@
 import { Head, Link } from '@inertiajs/react';
 import { motion } from 'motion/react';
+import type { CSSProperties } from 'react';
 import Layout from '@/components/Layout';
+import StatsStrip from '@/components/StatsStrip';
+import Button from '@/components/ui/Button';
 import { NEON_PALETTE, formatPrice } from '@/constants';
 
 interface Category { id: number; name: string; }
@@ -24,6 +27,9 @@ function typeLabel(event: Event): string {
     return event.type;
 }
 
+/** Gradient text — shared className for the gold-to-orange heading accent. */
+const GRADIENT_TEXT = 'bg-[linear-gradient(135deg,#FF8C00,#FFD700)] bg-clip-text text-transparent [-webkit-background-clip:text] [-webkit-text-fill-color:transparent]';
+
 export default function Brochure({ events, categories }: BrochureProps) {
     const eventsByCategory = categories.map((cat, i) => ({
         category: cat,
@@ -38,8 +44,24 @@ export default function Brochure({ events, categories }: BrochureProps) {
             {/* ── Hero ─────────────────────────────────────────── */}
             <section className="relative overflow-hidden pt-32 pb-20 px-6 md:px-20">
 
-                <div className="absolute inset-0 pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 70% 55% at 50% 30%, rgba(120,40,0,0.2) 0%, transparent 65%)' }} />
+                <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_70%_55%_at_50%_30%,rgba(120,40,0,0.2)_0%,transparent_65%)]" />
+
+                {/* Gold mandala — rotating behind the heading */}
+                <div className="pointer-events-none absolute left-6 md:left-20 top-1/2 -translate-y-1/2 z-0 w-[clamp(380px,46vw,620px)]">
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.85 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 1.4, ease: 'easeOut' }}
+                    >
+                        <motion.img
+                            src="/images/gold-mandala-2.png"
+                            alt=""
+                            className="w-full opacity-[0.14] drop-shadow-[0_0_30px_rgba(255,140,0,0.4)]"
+                            animate={{ rotate: 360 }}
+                            transition={{ duration: 50, repeat: Infinity, ease: 'linear' }}
+                        />
+                    </motion.div>
+                </div>
 
                 <div className="relative z-10 max-w-6xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-10">
 
@@ -50,25 +72,16 @@ export default function Brochure({ events, categories }: BrochureProps) {
                         transition={{ duration: 0.8, ease: 'easeOut' }}
                     >
                         <div className="flex items-center gap-3">
-                            <div className="w-8 h-px" style={{ background: 'rgba(255,215,0,0.45)' }} />
-                            <span className="font-raleway text-[10px] uppercase"
-                                style={{ color: 'rgba(255,215,0,0.5)', letterSpacing: '0.35em' }}>
+                            <div className="w-8 h-px bg-[rgba(255,215,0,0.45)]" />
+                            <span className="font-raleway text-[10px] uppercase tracking-[0.35em] text-[rgba(255,215,0,0.5)]">
                                 Official Document · Sargam 2026
                             </span>
                         </div>
-                        <h1 className="font-bebas lowercase leading-none"
-                            style={{ fontSize: 'clamp(3.5rem, 10vw, 8rem)', color: '#FFF8E7' }}>
+                        <h1 className="font-cinzel lowercase leading-none text-[clamp(3.5rem,10vw,8rem)] text-[#FFF8E7]">
                             Event{' '}
-                            <span style={{
-                                background: 'linear-gradient(135deg, #FF8C00, #FFD700)',
-                                WebkitBackgroundClip: 'text',
-                                WebkitTextFillColor: 'transparent',
-                                backgroundClip: 'text',
-                                filter: 'drop-shadow(0 0 30px rgba(255,140,0,0.35))',
-                            }}>Brochure</span>
+                            <span className={`${GRADIENT_TEXT} drop-shadow-[0_0_30px_rgba(255,140,0,0.35)]`}>Brochure</span>
                         </h1>
-                        <p className="font-raleway text-base leading-relaxed max-w-md"
-                            style={{ color: 'rgba(255,248,231,0.4)' }}>
+                        <p className="font-raleway text-base leading-relaxed max-w-md text-[rgba(255,248,231,0.4)]">
                             Complete guide to all events, prizes, and details for the Mahadevi Edition of Sargam 2026.
                         </p>
                     </motion.div>
@@ -80,65 +93,32 @@ export default function Brochure({ events, categories }: BrochureProps) {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.7, delay: 0.3 }}
                     >
-                        <a href="/brochure/download"
-                            className="btn-neon btn-neon-gold inline-flex items-center justify-center gap-2"
-                            style={{ padding: '12px 28px', fontSize: 10, letterSpacing: '0.22em' }}>
+                        <Button href="/brochure/download" external variant="gold" className="justify-center">
                             ↓ Download PDF
-                        </a>
-                        <a href="/brochure/view" target="_blank" rel="noreferrer"
-                            className="btn-neon inline-flex items-center justify-center gap-2"
-                            style={{ padding: '12px 28px', fontSize: 10, letterSpacing: '0.22em' }}>
+                        </Button>
+                        <Button href="/brochure/view" external newTab className="justify-center">
                             View Online
-                        </a>
+                        </Button>
                     </motion.div>
                 </div>
             </section>
 
             {/* ── Divider ──────────────────────────────────────── */}
-            <div className="h-px mx-6 md:mx-20"
-                style={{ background: 'linear-gradient(to right, transparent, rgba(255,215,0,0.25), rgba(255,140,0,0.4), rgba(255,215,0,0.25), transparent)' }} />
+            <div className="h-px mx-6 md:mx-20 bg-[linear-gradient(to_right,transparent,rgba(255,215,0,0.25),rgba(255,140,0,0.4),rgba(255,215,0,0.25),transparent)]" />
 
             {/* ── Stats strip ──────────────────────────────────── */}
-            <div style={{ background: 'rgba(255,140,0,0.03)' }}>
-                <div className="max-w-6xl mx-auto px-6 md:px-20">
-                    <motion.div
-                        className="grid grid-cols-3 py-10"
-                        initial="hidden"
-                        animate="visible"
-                        variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
-                    >
-                        {[
-                            { n: '₹20L+',                       l: 'Total Prize Pool' },
-                            { n: String(events.length),          l: 'Total Events'     },
-                            { n: String(eventsByCategory.length), l: 'Clubs'           },
-                        ].map(({ n, l }, i) => (
-                            <motion.div
-                                key={l}
-                                className="flex flex-col items-center gap-1 px-4"
-                                style={{ borderRight: i < 2 ? '1px solid rgba(255,255,255,0.06)' : undefined }}
-                                variants={{
-                                    hidden:  { opacity: 0, y: 16 },
-                                    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-                                }}
-                            >
-                                <span className="font-bebas lowercase leading-none"
-                                    style={{
-                                        fontSize: 'clamp(1.8rem, 4vw, 3rem)',
-                                        background: 'linear-gradient(135deg, #FF8C00, #FFD700)',
-                                        WebkitBackgroundClip: 'text',
-                                        WebkitTextFillColor: 'transparent',
-                                        backgroundClip: 'text',
-                                    }}>{n}</span>
-                                <span className="font-raleway text-[9px] uppercase text-center"
-                                    style={{ color: 'rgba(255,215,0,0.4)', letterSpacing: '0.2em' }}>{l}</span>
-                            </motion.div>
-                        ))}
-                    </motion.div>
-                </div>
-            </div>
+            <StatsStrip
+                variant="row"
+                contained
+                hairlines={false}
+                stats={[
+                    { n: '₹20L+',                        l: 'Total Prize Pool' },
+                    { n: String(events.length),           l: 'Total Events'     },
+                    { n: String(eventsByCategory.length),  l: 'Clubs'           },
+                ]}
+            />
 
-            <div className="h-px mx-6 md:mx-20"
-                style={{ background: 'linear-gradient(to right, transparent, rgba(255,215,0,0.25), rgba(255,140,0,0.4), rgba(255,215,0,0.25), transparent)' }} />
+            <div className="h-px mx-6 md:mx-20 bg-[linear-gradient(to_right,transparent,rgba(255,215,0,0.25),rgba(255,140,0,0.4),rgba(255,215,0,0.25),transparent)]" />
 
             {/* ── Events by category ───────────────────────────── */}
             <section className="py-20 px-6 md:px-20">
@@ -147,6 +127,7 @@ export default function Brochure({ events, categories }: BrochureProps) {
                         <motion.div
                             key={category.id}
                             className="flex flex-col gap-5"
+                            style={{ '--accent': color } as CSSProperties}
                             initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.1 }}
@@ -154,16 +135,12 @@ export default function Brochure({ events, categories }: BrochureProps) {
                         >
                             {/* Category header */}
                             <div className="flex items-center gap-4">
-                                <div className="w-1 h-6 rounded-full shrink-0"
-                                    style={{ background: color, boxShadow: `0 0 10px ${color}` }} />
-                                <h2 className="font-bebas lowercase text-2xl leading-none"
-                                    style={{ color }}>
+                                <div className="w-1 h-6 rounded-full shrink-0 bg-(--accent) shadow-[0_0_10px_var(--accent)]" />
+                                <h2 className="font-cinzel lowercase text-2xl leading-none text-(--accent)">
                                     {category.name}
                                 </h2>
-                                <div className="flex-1 h-px"
-                                    style={{ background: `linear-gradient(to right, ${color}30, transparent)` }} />
-                                <span className="font-raleway text-[9px] uppercase"
-                                    style={{ color: 'rgba(255,215,0,0.3)', letterSpacing: '0.2em' }}>
+                                <div className="flex-1 h-px bg-[linear-gradient(to_right,color-mix(in_srgb,var(--accent)_30%,transparent),transparent)]" />
+                                <span className="font-raleway text-[9px] uppercase tracking-[0.2em] text-[rgba(255,215,0,0.3)]">
                                     {catEvents.length} event{catEvents.length !== 1 ? 's' : ''}
                                 </span>
                             </div>
@@ -173,12 +150,7 @@ export default function Brochure({ events, categories }: BrochureProps) {
                                 {catEvents.map((ev, ei) => (
                                     <motion.div
                                         key={ev.id}
-                                        className="group flex items-center justify-between gap-6 px-5 py-4 rounded-sm"
-                                        style={{
-                                            background: 'rgba(255,248,231,0.02)',
-                                            border: '1px solid rgba(255,215,0,0.06)',
-                                            borderLeft: `2px solid ${color}`,
-                                        }}
+                                        className="group flex items-center justify-between gap-6 px-5 py-4 rounded-sm bg-[rgba(255,248,231,0.02)] border border-[rgba(255,215,0,0.06)] border-l-2 border-l-(--accent)"
                                         initial={{ opacity: 0, x: -12 }}
                                         whileInView={{ opacity: 1, x: 0 }}
                                         viewport={{ once: true }}
@@ -188,22 +160,17 @@ export default function Brochure({ events, categories }: BrochureProps) {
                                         {/* Name + meta */}
                                         <div className="flex flex-col gap-1 min-w-0">
                                             <Link href={`/events/${ev.slug}`}
-                                                className="font-bebas lowercase text-xl leading-none transition-colors duration-200"
-                                                style={{ color: '#FFF8E7' }}
-                                                onMouseEnter={e => (e.currentTarget.style.color = color)}
-                                                onMouseLeave={e => (e.currentTarget.style.color = '#FFF8E7')}
+                                                className="font-cinzel lowercase text-xl leading-none transition-colors duration-200 text-[#FFF8E7] hover:text-(--accent)"
                                             >
                                                 {ev.name}
                                             </Link>
                                             <div className="flex items-center gap-3 flex-wrap">
-                                                <span className="font-raleway text-[10px]"
-                                                    style={{ color: 'rgba(255,248,231,0.35)' }}>
+                                                <span className="font-raleway text-[10px] text-[rgba(255,248,231,0.35)]">
                                                     {typeLabel(ev)}
                                                 </span>
-                                                <span style={{ color: 'rgba(255,215,0,0.2)', fontSize: 8 }}>✦</span>
-                                                <span className="font-raleway text-[10px]"
-                                                    style={{ color: 'rgba(255,248,231,0.35)' }}>
-                                                    Entry: <span style={{ color: 'rgba(255,248,231,0.6)' }}>{formatPrice(ev.price)}</span>
+                                                <span className="text-[8px] text-[rgba(255,215,0,0.2)]">✦</span>
+                                                <span className="font-raleway text-[10px] text-[rgba(255,248,231,0.35)]">
+                                                    Entry: <span className="text-[rgba(255,248,231,0.6)]">{formatPrice(ev.price)}</span>
                                                 </span>
                                             </div>
                                         </div>
@@ -211,16 +178,10 @@ export default function Brochure({ events, categories }: BrochureProps) {
                                         {/* Prize */}
                                         {parseFloat(ev.first_price) > 0 && (
                                             <div className="flex flex-col items-end shrink-0">
-                                                <span className="font-bebas lowercase leading-none"
-                                                    style={{
-                                                        fontSize: 'clamp(1.4rem, 3vw, 2rem)',
-                                                        color: '#FFD700',
-                                                        filter: 'drop-shadow(0 0 10px rgba(255,215,0,0.4))',
-                                                    }}>
+                                                <span className="font-cinzel lowercase leading-none text-[clamp(1.4rem,3vw,2rem)] text-[#FFD700] drop-shadow-[0_0_10px_rgba(255,215,0,0.4)]">
                                                     ₹{parseFloat(ev.first_price).toLocaleString('en-IN')}
                                                 </span>
-                                                <span className="font-raleway text-[8px] uppercase"
-                                                    style={{ color: 'rgba(255,215,0,0.35)', letterSpacing: '0.15em' }}>
+                                                <span className="font-raleway text-[8px] uppercase tracking-[0.15em] text-[rgba(255,215,0,0.35)]">
                                                     1st Prize
                                                 </span>
                                             </div>
@@ -236,36 +197,28 @@ export default function Brochure({ events, categories }: BrochureProps) {
             {/* ── Venue footer ─────────────────────────────────── */}
             <section className="px-6 md:px-20 pb-24">
                 <div className="max-w-6xl mx-auto">
-                    <div className="h-px mb-12"
-                        style={{ background: 'linear-gradient(to right, transparent, rgba(255,215,0,0.2), rgba(255,140,0,0.3), rgba(255,215,0,0.2), transparent)' }} />
+                    <div className="h-px mb-12 bg-[linear-gradient(to_right,transparent,rgba(255,215,0,0.2),rgba(255,140,0,0.3),rgba(255,215,0,0.2),transparent)]" />
 
                     <motion.div
-                        className="flex flex-col md:flex-row items-center justify-between gap-8 px-8 py-8 rounded-sm"
-                        style={{
-                            background: 'linear-gradient(135deg, rgba(255,140,0,0.06), rgba(255,215,0,0.03))',
-                            border: '1px solid rgba(255,215,0,0.1)',
-                        }}
+                        className="flex flex-col md:flex-row items-center justify-between gap-8 px-8 py-8 rounded-sm bg-[linear-gradient(135deg,rgba(255,140,0,0.06),rgba(255,215,0,0.03))] border border-[rgba(255,215,0,0.1)]"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
                         <div className="flex flex-col gap-1 text-center md:text-left">
-                            <span className="font-raleway text-[9px] uppercase"
-                                style={{ color: 'rgba(255,215,0,0.4)', letterSpacing: '0.25em' }}>Venue</span>
-                            <span className="font-bebas lowercase text-2xl leading-none" style={{ color: '#FFF8E7' }}>
+                            <span className="font-raleway text-[9px] uppercase tracking-[0.25em] text-[rgba(255,215,0,0.4)]">Venue</span>
+                            <span className="font-cinzel lowercase text-2xl leading-none text-[#FFF8E7]">
                                 New Horizon Knowledge Park
                             </span>
-                            <span className="font-raleway text-sm"
-                                style={{ color: 'rgba(255,248,231,0.4)' }}>
+                            <span className="font-raleway text-sm text-[rgba(255,248,231,0.4)]">
                                 Outer Ring Road, Near Bellandur, Bengaluru — 560103
                             </span>
                         </div>
 
                         <div className="flex flex-col gap-1 text-center md:text-right">
-                            <span className="font-raleway text-[9px] uppercase"
-                                style={{ color: 'rgba(255,215,0,0.4)', letterSpacing: '0.25em' }}>Date</span>
-                            <span className="font-bebas lowercase text-2xl leading-none" style={{ color: '#FFD700' }}>
+                            <span className="font-raleway text-[9px] uppercase tracking-[0.25em] text-[rgba(255,215,0,0.4)]">Date</span>
+                            <span className="font-cinzel lowercase text-2xl leading-none text-[#FFD700]">
                                 21 & 22 November 2026
                             </span>
                         </div>

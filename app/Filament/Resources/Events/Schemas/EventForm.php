@@ -12,6 +12,7 @@ use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema as FilamentSchema;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Radio;
 use Illuminate\Support\Facades\Auth;
 
 class EventForm
@@ -72,6 +73,18 @@ class EventForm
                                 TextInput::make('venue')
                                     ->required()
                                     ->maxLength(255),
+                                Radio::make('difficulty')
+                                    ->label('Difficulty (Stars)')
+                                    ->options([
+                                        1 => '⭐ 1 Star',
+                                        2 => '⭐⭐ 2 Stars',
+                                        3 => '⭐⭐⭐ 3 Stars',
+                                        4 => '⭐⭐⭐⭐ 4 Stars',
+                                        5 => '⭐⭐⭐⭐⭐ 5 Stars',
+                                    ])
+                                    ->required()
+                                    ->inline()
+                                    ->columnSpanFull(),
                                 Grid::make(2)
                                     ->schema([
                                         DatePicker::make('event_start_date')
@@ -102,9 +115,26 @@ class EventForm
                                     ->dehydrated(),
                                 
                                 TextInput::make('first_price')
+                                    ->label('1st Prize')
                                     ->numeric()
                                     ->prefix('₹')
                                     ->required()
+                                    ->disabled(fn () => ! Auth::user()?->hasRole('super_admin'))
+                                    ->dehydrated(),
+
+                                TextInput::make('second_price')
+                                    ->label('2nd Prize')
+                                    ->numeric()
+                                    ->prefix('₹')
+                                    ->nullable()
+                                    ->disabled(fn () => ! Auth::user()?->hasRole('super_admin'))
+                                    ->dehydrated(),
+
+                                TextInput::make('third_price')
+                                    ->label('3rd Prize')
+                                    ->numeric()
+                                    ->prefix('₹')
+                                    ->nullable()
                                     ->disabled(fn () => ! Auth::user()?->hasRole('super_admin'))
                                     ->dehydrated(),
 

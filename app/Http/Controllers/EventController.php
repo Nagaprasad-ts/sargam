@@ -86,7 +86,8 @@ class EventController extends Controller
         $events = Event::query()
             ->where('is_active', true)
             ->with('category')
-            ->latest()
+            ->orderBy('event_start_date')
+            ->orderBy('start_time')
             ->get();
 
         $categories = Category::all();

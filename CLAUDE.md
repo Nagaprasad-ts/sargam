@@ -48,6 +48,13 @@ php artisan migrate
 php artisan migrate:fresh --seed
 ```
 
+> **After every `migrate:fresh --seed`** the super-admin role is wiped. Restore it:
+> ```bash
+> php artisan shield:super-admin --user=1 --panel=admin
+> php artisan shield:generate --all
+> ```
+> Seeder creates `admin@sargam.com` as user ID 1.
+
 ## Architecture
 
 ### Request Flow
@@ -82,12 +89,19 @@ Registration → Participants (many)
 
 **Participant UIDs**: Auto-generated in `Participant::boot()` for STANDUP COMEDY category as `NHI-{id_padded_8}`.
 
+**Date serialization**: `Event` model uses `'date:Y-m-d'` cast (not plain `'date'`) for `event_start_date` and `event_end_date`. The plain `'date'` cast causes IST→UTC timezone shift in JSON output, breaking frontend date comparisons. Always use `'date:Y-m-d'` for date-only fields.
+
+**Event days**: Day 1 = `2026-11-21` (Friday), Day 2 = `2026-11-22` (Saturday). Frontend groups events by `event_start_date.slice(0, 10)` — never use `startsWith` on the full ISO timestamp.
+
 ### Frontend Conventions
 
 - Path alias `@/*` maps to `resources/js/*`
-- Tailwind CSS v4 with custom theme: gold (`#FFD700`) and orange (`#FF8C00`) accents on dark background; fonts Bebas (headers) + Rajdhani (body)
-- Animations use `motion` (Framer Motion alternative)
+- Tailwind CSS v4 with `@theme` color tokens: `--color-pink` (#FF8C00), `--color-gold`/`--color-cyan` (#FFD700), `--color-purple` (#E91E8C), `--color-bg` (#08060F). Use as `bg-pink`, `text-gold`, `border-purple` with opacity modifiers (`bg-pink/20`)
+- Fonts: Cinzel (display/headers, class `font-cinzel`), Raleway (body, class `font-raleway`), Cormorant Garamond (`font-cormorant`)
+- Animations use `motion` from `motion/react` (Framer Motion alternative) — import `motion, useScroll, useTransform` as needed
 - Wayfinder generates typed route helpers — use these instead of hardcoded URLs
+- Global particle system is in `Layout.tsx` (`PARTICLE_DATA` + `.particle` CSS class + `petal-drift` keyframe)
+- Fire ember particles use `.ember` CSS class + `fire-ember` keyframe with CSS custom properties `--tx`, `--ty`, `--ed`, `--delay` for per-element control
 
 ### Filament Admin
 

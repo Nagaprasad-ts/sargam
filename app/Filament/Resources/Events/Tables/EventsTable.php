@@ -22,14 +22,29 @@ class EventsTable
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('category.name')
+                    ->label('Category')
+                    ->badge()
+                    ->sortable(),
                 TextColumn::make('type')
-                    ->badge(),
-                TextColumn::make('event_start_date')
-                    ->date()
+                    ->badge()
+                    ->sortable(),
+                TextColumn::make('difficulty')
+                    ->label('Stars')
+                    ->formatStateUsing(fn ($state) => str_repeat('⭐', $state))
                     ->sortable(),
                 TextColumn::make('price')
-                    ->label('Registation Fee')
+                    ->label('Reg. Fee')
                     ->money('INR')
+                    ->sortable(),
+                TextColumn::make('first_price')
+                    ->label('1st Prize')
+                    ->money('INR')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('event_start_date')
+                    ->label('Date')
+                    ->date()
                     ->sortable(),
                 IconColumn::make('is_active')
                     ->boolean(),

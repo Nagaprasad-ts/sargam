@@ -91,8 +91,11 @@ class Event extends Model
         return [
             'price' => 'decimal:2',
             'first_price' => 'decimal:2',
-            'event_start_date' => 'date',
-            'event_end_date' => 'date',
+            'second_price' => 'decimal:2',
+            'third_price' => 'decimal:2',
+            'difficulty' => 'integer',
+            'event_start_date' => 'date:Y-m-d',
+            'event_end_date' => 'date:Y-m-d',
             'start_time' => 'datetime:H:i',
             'end_time' => 'datetime:H:i',
             'is_active' => 'boolean',

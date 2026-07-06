@@ -64,27 +64,38 @@ class EventInfolist
 
                 Section::make('Pricing, Capacity & Links')
                     ->schema([
-                        Grid::make(2)
+                        Grid::make(3)
                             ->schema([
+                                TextEntry::make('difficulty')
+                                    ->label('Difficulty')
+                                    ->formatStateUsing(fn ($state) => str_repeat('⭐', $state)),
                                 TextEntry::make('price')
                                     ->label('Registration Fee')
                                     ->formatStateUsing(fn ($state) => '₹' . number_format($state, 0)),
                                 TextEntry::make('first_price')
                                     ->label('1st Prize')
                                     ->formatStateUsing(fn ($state) => '₹' . number_format($state, 0)),
+                                TextEntry::make('second_price')
+                                    ->label('2nd Prize')
+                                    ->formatStateUsing(fn ($state) => $state ? '₹' . number_format($state, 0) : '—')
+                                    ->placeholder('—'),
+                                TextEntry::make('third_price')
+                                    ->label('3rd Prize')
+                                    ->formatStateUsing(fn ($state) => $state ? '₹' . number_format($state, 0) : '—')
+                                    ->placeholder('—'),
                                 TextEntry::make('min')
-                                    ->label('Min Participants')
+                                    ->label('Min per Team')
                                     ->placeholder('—'),
                                 TextEntry::make('max')
-                                    ->label('Max Participants per Team')
+                                    ->label('Max per Team')
+                                    ->placeholder('—'),
+                                TextEntry::make('max_participants')
+                                    ->label('Total Capacity')
                                     ->placeholder('—'),
                                 TextEntry::make('whatsapp_link')
                                     ->label('WhatsApp Link')
                                     ->placeholder('—')
                                     ->copyable(),
-                                TextEntry::make('max_participants')
-                                    ->label('Total Capacity')
-                                    ->placeholder('—'),
                             ]),
                         Grid::make(2)
                             ->schema([

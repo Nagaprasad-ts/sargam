@@ -16,6 +16,7 @@ Route::get('/events', [EventController::class, 'index'])->name('events.index');
 Route::get('/events/{slug}', [EventController::class, 'show'])->name('events.show');
 Route::get('/contact', [ContactController::class, 'contact'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::get('/sponsors', fn() => Inertia::render('Sponsors'))->name('sponsors');
 Route::get('/brochure', [EventController::class, 'brochure'])->name('brochure');
 Route::get('/brochure/download', [EventController::class, 'downloadBrochure'])->name('brochure.download');
 Route::get('/brochure/view', [EventController::class, 'viewBrochure'])->name('brochure.view');

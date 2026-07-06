@@ -23,6 +23,9 @@ export interface Event {
     end_time: string;
     price: string;
     first_price: string;
+    second_price: string | null;
+    third_price: string | null;
+    difficulty: number;
     max_participants: number;
     min: number | null;
     max: number | null;
@@ -31,12 +34,10 @@ export interface Event {
 
 /* ─── Category colors — Mahadevi divine palette ──────────────── */
 export const CATEGORY_COLORS: Record<string, string> = {
-    LITCLUB:     '#FFD700',
-    ARTCLUB:     '#FF8C00',
-    MUSICCLUB:   '#E91E8C',
-    MEDIACLUB:   '#C2185B',
-    FASHIONCLUB: '#FF6B35',
-    DANCECLUB:   '#FFA726',
+    'Common':   '#FF8C00',
+    'Jr.':      '#FFD700',
+    'Sr.':      '#FF8C00',
+    'Jr./Sr.':  '#FFD700',
 };
 
 export const DEFAULT_COLOR = '#FF8C00';

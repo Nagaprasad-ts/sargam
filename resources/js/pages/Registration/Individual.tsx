@@ -3,6 +3,7 @@ import { Head, useForm, Link, router } from '@inertiajs/react';
 import axios from 'axios';
 import React, { useEffect } from 'react';
 import Layout from '@/components/Layout';
+import Button from '@/components/ui/Button';
 
 declare global { interface Window { Razorpay: any; } }
 
@@ -88,7 +89,7 @@ export default function Individual({ event }: IndividualProps) {
             <section className="min-h-screen px-5 py-14">
                 <div className="mx-auto max-w-2xl">
 
-                    <Link href={`/events/${event.slug}`} className="font-bebas mb-8 inline-flex items-center gap-2 text-[9px] lowercase tracking-widest text-[#FFF8E7]/35 transition-colors hover:text-[#FFF8E7]/70">
+                    <Link href={`/events/${event.slug}`} className="font-cinzel mb-8 inline-flex items-center gap-2 text-[9px] lowercase tracking-widest text-[#FFF8E7]/35 transition-colors hover:text-[#FFF8E7]/70">
                         <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                         </svg>
@@ -96,69 +97,70 @@ export default function Individual({ event }: IndividualProps) {
                     </Link>
 
                     <div className="mb-10 text-center">
-                        <span className="font-bebas mb-4 inline-block rounded px-4 py-2 text-[9px] lowercase tracking-widest" style={{ background: 'rgba(255,140,0,0.1)', border: '1px solid rgba(255,140,0,0.3)', color: '#FF8C00' }}>
+                        <span className="font-cinzel mb-4 inline-block rounded px-4 py-2 text-[9px] lowercase tracking-widest bg-[rgba(255,140,0,0.1)] border border-[rgba(255,140,0,0.3)] text-[#FF8C00]">
                             Individual Registration
                         </span>
-                        <h1 className="font-bebas mt-3 leading-none tracking-widest text-[#FFF8E7]" style={{ fontSize: 'clamp(32px,7vw,56px)' }}>
+                        <h1 className="font-cinzel mt-3 leading-none tracking-widest text-[#FFF8E7] text-[clamp(32px,7vw,56px)]">
                             {event.name}
                         </h1>
                         {event.type === 'both' && (
                             <p className="mt-3 text-sm text-[#FFF8E7]/40">
                                 Need to register as a group?{' '}
-                                <Link href={`/registration/group/${event.slug}`} className="font-bold transition-colors hover:text-[#FFF8E7]/70" style={{ color: '#E91E8C' }}>
+                                <Link href={`/registration/group/${event.slug}`} className="font-bold transition-colors hover:text-[#FFF8E7]/70 text-[#E91E8C]">
                                     Switch to Group Registration
                                 </Link>
                             </p>
                         )}
                     </div>
 
-                    <div className="neon-card rounded-2xl p-8 md:p-10" style={{ borderColor: 'rgba(255,140,0,0.25)' }}>
-                        <div className="mb-8 h-px w-full" style={{ background: 'linear-gradient(to right, #FF8C00, transparent)' }} />
+                    <div className="neon-card rounded-2xl p-8 md:p-10 border-[rgba(255,140,0,0.25)]">
+                        <div className="mb-8 h-px w-full bg-[linear-gradient(to_right,#FF8C00,transparent)]" />
 
                         <form onSubmit={submit} className="space-y-6">
                             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
 
                                 <div className="space-y-2">
-                                    <label className="font-bebas block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Full Name</label>
+                                    <label className="font-cinzel block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Full Name</label>
                                     <input type="text" className="neon-input" placeholder="John Doe" value={data.name} onChange={e => setData('name', e.target.value)} required />
-                                    {errors.name && <p className="font-bebas text-[9px] lowercase tracking-wider" style={{ color: '#ff6b6b' }}>{errors.name}</p>}
+                                    {errors.name && <p className="font-cinzel text-[9px] lowercase tracking-wider text-[#ff6b6b]">{errors.name}</p>}
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="font-bebas block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Email Address</label>
+                                    <label className="font-cinzel block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Email Address</label>
                                     <input type="email" className="neon-input" placeholder="john@example.com" value={data.contact_email} onChange={e => setData('contact_email', e.target.value)} required />
-                                    {errors.contact_email && <p className="font-bebas text-[9px] lowercase tracking-wider" style={{ color: '#ff6b6b' }}>{errors.contact_email}</p>}
+                                    {errors.contact_email && <p className="font-cinzel text-[9px] lowercase tracking-wider text-[#ff6b6b]">{errors.contact_email}</p>}
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="font-bebas block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Phone Number</label>
+                                    <label className="font-cinzel block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Phone Number</label>
                                     <input type="tel" className="neon-input" placeholder="+91 98765 43210" value={data.contact_phone} onChange={e => setData('contact_phone', e.target.value)} required />
-                                    {errors.contact_phone && <p className="font-bebas text-[9px] lowercase tracking-wider" style={{ color: '#ff6b6b' }}>{errors.contact_phone}</p>}
+                                    {errors.contact_phone && <p className="font-cinzel text-[9px] lowercase tracking-wider text-[#ff6b6b]">{errors.contact_phone}</p>}
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="font-bebas block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Student ID / USN</label>
+                                    <label className="font-cinzel block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Student ID / USN</label>
                                     <input type="text" className="neon-input" placeholder="1NHXXXXXX" value={data.student_id} onChange={e => setData('student_id', e.target.value)} required />
-                                    {errors.student_id && <p className="font-bebas text-[9px] lowercase tracking-wider" style={{ color: '#ff6b6b' }}>{errors.student_id}</p>}
+                                    {errors.student_id && <p className="font-cinzel text-[9px] lowercase tracking-wider text-[#ff6b6b]">{errors.student_id}</p>}
                                 </div>
                             </div>
 
                             <div className="space-y-2">
-                                <label className="font-bebas block text-xs lowercase tracking-widest text-[#FFF8E7]/80">College Name</label>
+                                <label className="font-cinzel block text-xs lowercase tracking-widest text-[#FFF8E7]/80">College Name</label>
                                 <input type="text" className="neon-input" placeholder="Your College Name" value={data.college_name} onChange={e => setData('college_name', e.target.value)} required />
-                                {errors.college_name && <p className="font-bebas text-[9px] lowercase tracking-wider" style={{ color: '#ff6b6b' }}>{errors.college_name}</p>}
+                                {errors.college_name && <p className="font-cinzel text-[9px] lowercase tracking-wider text-[#ff6b6b]">{errors.college_name}</p>}
                             </div>
 
-                            <div className="flex flex-col md:flex-row items-center justify-between gap-6 border-t pt-8" style={{ borderColor: 'rgba(255,140,0,0.15)' }}>
+                            <div className="flex flex-col md:flex-row items-center justify-between gap-6 border-t pt-8 border-[rgba(255,140,0,0.15)]">
                                 <div className='flex flex-col justify-center items-center md:items-start'>
-                                    <p className="font-bebas mb-1 text-[9px] lowercase tracking-widest text-[#FFF8E7]/80">Payable Amount</p>
-                                    <div className="font-bebas text-4xl" style={{ color: '#FF8C00', textShadow: '0 0 15px #FF8C00' }}>
+                                    <p className="font-cinzel mb-1 text-[9px] lowercase tracking-widest text-[#FFF8E7]/80">Payable Amount</p>
+                                    <div className="font-cinzel text-4xl text-[#FF8C00] [text-shadow:0_0_15px_#FF8C00]">
                                         ₹{parseFloat(event.price).toLocaleString()}
                                     </div>
                                 </div>
-                                <button type="submit" disabled={processing} className="btn-neon w-full md:w-auto" style={{ padding: '14px 36px', fontSize: 13, opacity: processing ? 0.5 : 1, cursor: processing ? 'not-allowed' : 'pointer' }}>
+                                <Button type="submit" disabled={processing} size="none"
+                                    className={`w-full md:w-auto px-9 py-3.5 text-[13px] ${processing ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}>
                                     {processing ? 'PROCESSING...' : 'PROCEED TO PAY →'}
-                                </button>
+                                </Button>
                             </div>
                         </form>
                     </div>
