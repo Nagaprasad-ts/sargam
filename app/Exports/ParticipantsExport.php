@@ -30,7 +30,7 @@ class ParticipantsExport implements FromCollection, WithHeadings, WithStyles, Wi
     public function headings(): array
     {
         return [
-            'UID',
+            'Participant ID',
             'Name',
             'Email',
             'Phone',
@@ -55,12 +55,12 @@ class ParticipantsExport implements FromCollection, WithHeadings, WithStyles, Wi
             ->map(function ($p) {
                 $reg = $p->registration;
                 return [
-                    $p->uid ?? '—',
+                    $p->display_id,
                     $p->name,
                     $p->email ?? '—',
                     $p->phone ?? '—',
                     $p->student_id ?? '—',
-                    '#INTM-' . $reg?->id,
+                    $reg?->display_id ?? '—',
                     $reg?->event?->name ?? '—',
                     $reg?->event?->category?->name ?? '—',
                     ucfirst($reg?->registration_type ?? '—'),

@@ -1,4 +1,5 @@
 import { Link, Head, usePage } from '@inertiajs/react';
+import { User, Users } from 'lucide-react';
 import { motion } from 'motion/react';
 import Layout from '@/components/Layout';
 import Button from '@/components/ui/Button';
@@ -79,9 +80,9 @@ export default function Show({ event, category, has_capacity, registration_open 
                             </h1>
                             <div className="flex flex-wrap gap-6 font-raleway text-sm text-[rgba(255,248,231,0.6)]">
                                 <span>{formatTime(event.start_time)} – {formatTime(event.end_time)}</span>
-                                <span className="text-[rgba(255,215,0,0.3)]">·</span>
+                                <span className="text-[rgba(255,215,0,0.55)]">·</span>
                                 <span>{event.venue}</span>
-                                <span className="text-[rgba(255,215,0,0.3)]">·</span>
+                                <span className="text-[rgba(255,215,0,0.55)]">·</span>
                                 <span>
                                     {formatDate(event.event_start_date)}
                                     {event.event_end_date && <> &amp; {formatDate(event.event_end_date)}</>}
@@ -128,14 +129,14 @@ export default function Show({ event, category, has_capacity, registration_open 
                             <div className={`overflow-hidden rounded-sm bg-[rgba(255,248,231,0.02)] border border-[rgba(255,215,0,0.1)] ${event.type === 'individual' ? 'border-t-2 border-t-[#FF8C00]' : 'border-t-2 border-t-[#FFD700]'}`}>
                                 <div className="p-6 flex flex-col gap-5">
                                     <div className="flex flex-col gap-1">
-                                        <span className="font-raleway text-[9px] uppercase text-[rgba(255,215,0,0.4)] tracking-[0.25em]">
+                                        <span className="font-raleway text-[9px] uppercase text-[rgba(255,215,0,0.65)] tracking-[0.25em]">
                                             Registration Fee
                                         </span>
                                         <span className={`font-cinzel lowercase leading-none text-[clamp(2.5rem,6vw,3.5rem)] ${event.type === 'individual' ? 'text-[#FF8C00] drop-shadow-[0_0_16px_#FF8C0060]' : 'text-[#FFD700] drop-shadow-[0_0_16px_#FFD70060]'}`}>
                                             ₹{parseFloat(event.price).toLocaleString()}
                                         </span>
                                         {category.name === 'STANDUP COMEDY' && event.type === 'group' && (
-                                            <span className="font-raleway text-[10px] text-[rgba(255,248,231,0.4)]">Per Person</span>
+                                            <span className="font-raleway text-[10px] text-[rgba(255,248,231,0.65)]">Per Person</span>
                                         )}
                                     </div>
 
@@ -153,15 +154,21 @@ export default function Show({ event, category, has_capacity, registration_open 
                                                 {(event.type === 'individual' || event.type === 'both') && (
                                                     <Button href={`/registration/individual/${event.slug}`} size="none" display="block"
                                                         className="border-[#FF8C00] text-[#FF8C00]">
-                                                        Individual Registration
+                                                        <span className="flex items-center justify-center gap-2">
+                                                            <User size={14} strokeWidth={2} />
+                                                            Individual Registration
+                                                        </span>
                                                     </Button>
                                                 )}
                                                 {(event.type === 'group' || event.type === 'duo' || event.type === 'both') && (
                                                     <Button href={`/registration/group/${event.slug}`} variant="gold" size="none" display="block"
                                                         className="border-[#FFD700] text-[#FFD700]">
-                                                        {category.name === 'STANDUP COMEDY' && event.type === 'group'
-                                                            ? 'Registration'
-                                                            : (event.type === 'duo' ? 'Duo' : 'Group') + ' Registration'}
+                                                        <span className="flex items-center justify-center gap-2">
+                                                            <Users size={14} strokeWidth={2} />
+                                                            {category.name === 'STANDUP COMEDY' && event.type === 'group'
+                                                                ? 'Registration'
+                                                                : (event.type === 'duo' ? 'Duo' : 'Group') + ' Registration'}
+                                                        </span>
                                                     </Button>
                                                 )}
                                             </>
@@ -169,7 +176,7 @@ export default function Show({ event, category, has_capacity, registration_open 
                                     </div>
 
                                     {registration_open && has_capacity && (
-                                        <p className="font-raleway text-center text-[9px] text-[rgba(255,248,231,0.2)] tracking-[0.15em]">
+                                        <p className="font-raleway text-center text-[9px] text-[rgba(255,248,231,0.45)] tracking-[0.15em]">
                                             Limited spots available
                                         </p>
                                     )}

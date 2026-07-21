@@ -24,6 +24,11 @@ class RegistrationsTable
     {
         return $table
             ->columns([
+                TextColumn::make('display_id')
+                    ->label('Reg ID')
+                    ->searchable()
+                    ->sortable()
+                    ->copyable(),
                 TextColumn::make('event.name')
                     ->searchable()
                     ->sortable(),

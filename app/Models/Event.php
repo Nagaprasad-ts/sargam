@@ -2,20 +2,33 @@
 
 namespace App\Models;
 
+use Database\Factories\EventFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class Event extends Model
 {
-    /** @use HasFactory<\Database\Factories\EventFactory> */
+    /** @use HasFactory<EventFactory> */
     use HasFactory;
 
+    use LogsActivity;
+
     protected $guarded = [];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()->logOnlyDirty()->logAll()->logExcept(['created_at', 'updated_at']);
+    }
 
     /**
      * Get the category that owns the event.
      */
-    public function category(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
@@ -23,9 +36,30 @@ class Event extends Model
     /**
      * Get the registrations for the event.
      */
-    public function registrations(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function registrations(): HasMany
     {
         return $this->hasMany(Registration::class);
+    }
+
+    /**
+     * Get the coordinators assigned to this event.
+     */
+    public function coordinators(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'event_coordinators');
+    }
+
+    /**
+     * Event IDs the currently authenticated user is scoped to see. Returns
+     * null when the user isn't restricted (i.e. sees every event).
+     */
+    public static function visibleEventIdsFor(?User $user): ?array
+    {
+        if (! $user || ! $user->hasAnyRole(['event-coordinator', 'event-head']) || $user->hasAnyRole(['super_admin', 'core-team'])) {
+            return null;
+        }
+
+        return $user->coordinatedEvents()->pluck('events.id')->all();
     }
 
     /**
@@ -63,7 +97,7 @@ class Event extends Model
 
         $paidParticipantsCount = Participant::whereHas('registration', function ($query) {
             $query->where('event_id', $this->id)
-                  ->where('payment_status', 'paid');
+                ->where('payment_status', 'paid');
         })->count();
 
         return $paidParticipantsCount < $this->max_participants;
@@ -72,7 +106,7 @@ class Event extends Model
     public function getBannerImageUrlAttribute()
     {
         return $this->banner_image
-            ? asset('storage/' . $this->banner_image)
+            ? asset('storage/'.$this->banner_image)
             : null;
     }
 

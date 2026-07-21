@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import type { CSSProperties } from 'react';
+import { Images } from 'lucide-react';
 import Button from '@/components/ui/Button';
 
 type GalleryItem = { label: string; year: string; src?: string | null };
@@ -122,7 +123,7 @@ export default function GallerySection() {
                             Moments That{' '}
                             <span className="bg-[linear-gradient(135deg,#FF8C00,#FFD700)] bg-clip-text text-transparent [-webkit-background-clip:text] [-webkit-text-fill-color:transparent]">Defined Us</span>
                         </h2>
-                        <p className="font-raleway text-base leading-relaxed max-w-[460px] tracking-[0.03em] text-[rgba(255,248,231,0.4)]">
+                        <p className="font-raleway text-base leading-relaxed max-w-[460px] tracking-[0.03em] text-[rgba(255,248,231,0.65)]">
                             Years of performances, memories, and milestones — every edition greater than the last.
                         </p>
                     </motion.div>
@@ -137,7 +138,7 @@ export default function GallerySection() {
                     >
                         {['2024', '2023', '2022', '2021'].map(year => (
                             <div key={year}
-                                className="font-cinzel text-[8px] lowercase tracking-[3px] px-3 py-1.5 rounded-sm border border-[rgba(255,215,0,0.14)] text-[rgba(255,215,0,0.4)]">
+                                className="font-cinzel text-[8px] lowercase tracking-[3px] px-3 py-1.5 rounded-sm border border-[rgba(255,215,0,0.14)] text-[rgba(255,215,0,0.65)]">
                                 Sargam {year}
                             </div>
                         ))}
@@ -181,13 +182,13 @@ export default function GallerySection() {
                     </div>
 
                     <Button href="/gallery" variant="gold" size="none" className="px-[28px] py-[10px] text-[10px] tracking-[0.22em]">
-                        View Full Gallery →
+                        <span className="flex items-center gap-1.5">
+                            <Images size={13} strokeWidth={2} />
+                            View Full Gallery
+                        </span>
                     </Button>
                 </motion.div>
             </div>
-
-            {/* bottom border glow — shared divider with Sponsors */}
-            <div className="mt-14 h-px w-full bg-[linear-gradient(to_right,transparent,rgba(255,215,0,0.2),rgba(255,140,0,0.35),rgba(255,215,0,0.2),transparent)]" />
 
         </section>
     );

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Link, Head } from '@inertiajs/react';
 import { motion } from 'motion/react';
 import { useRef, useEffect, useState, useMemo } from 'react';
@@ -71,6 +72,11 @@ const IconPin = () => (
         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" />
     </svg>
 );
+const IconFilter = () => (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+    </svg>
+);
 
 /* ─── Star rating ────────────────────────────────────────────── */
 function StarRating({ count }: { count: number }) {
@@ -108,7 +114,7 @@ function CustomSelect({ value, onChange, options, placeholder }: {
                     open
                         ? 'bg-[rgba(255,140,0,0.07)] border border-[rgba(255,140,0,0.45)]'
                         : 'bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.10)]'
-                } ${value ? 'text-[#FFF8E7]' : 'text-[rgba(255,248,231,0.38)]'}`}>
+                } ${value ? 'text-[#FFF8E7]' : 'text-[rgba(255,248,231,0.63)]'}`}>
                 <span className="truncate">{sel ? sel.label : placeholder}</span>
                 <IconChevron open={open} />
             </button>
@@ -116,7 +122,7 @@ function CustomSelect({ value, onChange, options, placeholder }: {
                 <div className="absolute left-0 top-[calc(100%+6px)] z-[100] w-full overflow-hidden rounded-xl bg-[rgba(10,7,18,0.98)] border border-[rgba(255,255,255,0.09)] shadow-[0_20px_60px_rgba(0,0,0,0.7)] backdrop-blur-[24px]">
                     <button type="button" onClick={() => { onChange(''); setOpen(false); }}
                         className={`font-raleway flex w-full items-center px-4 py-2.5 text-sm transition-colors hover:bg-white/5 border-b border-[rgba(255,255,255,0.06)] ${
-                            !value ? 'text-[#FF8C00]' : 'text-[rgba(255,248,231,0.40)]'
+                            !value ? 'text-[#FF8C00]' : 'text-[rgba(255,248,231,0.65)]'
                         }`}>
                         {placeholder}
                     </button>
@@ -180,13 +186,13 @@ function EventCard({ event, index }: { event: Event; index: number }) {
                         )}
                     </div>
                     <h3 className="font-cinzel mb-3 text-[19px] leading-snug tracking-wide text-[#FFF8E7]">{event.name}</h3>
-                    <div className="font-raleway mb-4 flex flex-col gap-1.5 text-[11px] text-[rgba(255,248,231,0.42)]">
+                    <div className="font-raleway mb-4 flex flex-col gap-1.5 text-[11px] text-[rgba(255,248,231,0.67)]">
                         <span className="flex items-center gap-1.5"><IconClock />{formatTime(event.start_time)}</span>
                         <span className="flex items-center gap-1.5 truncate"><IconPin />{event.venue}</span>
                     </div>
                     <div className="mt-auto flex items-center justify-between border-t border-[rgba(255,255,255,0.07)] pt-4">
                         <div>
-                            <p className="font-raleway mb-0.5 text-[9px] tracking-[2px] uppercase text-[rgba(255,248,231,0.28)]">Entry Fee</p>
+                            <p className="font-raleway mb-0.5 text-[9px] tracking-[2px] uppercase text-[rgba(255,248,231,0.53)]">Entry Fee</p>
                             <p className="font-cinzel text-[21px] leading-none tracking-wide text-[color:var(--accent)]">{formatPrice(event.price)}</p>
                         </div>
                         <div className="font-cinzel rounded-lg px-4 py-2.5 text-[10px] tracking-widest lowercase transition-all duration-200 group-hover:-translate-y-0.5 border border-[color:color-mix(in_srgb,var(--accent)_56%,transparent)] text-[color:var(--accent)] bg-[color:color-mix(in_srgb,var(--accent)_9%,transparent)]">
@@ -231,7 +237,7 @@ function DaySection({ dayKey, dayNum, events }: { dayKey: string; dayNum: number
                     <p className="font-cinzel tracking-widest text-[#FFF8E7] text-[clamp(18px,3vw,28px)]">
                         {weekday}
                     </p>
-                    <p className="font-raleway mt-0.5 text-[13px] tracking-[2px] text-[rgba(255,248,231,0.4)]">
+                    <p className="font-raleway mt-0.5 text-[13px] tracking-[2px] text-[rgba(255,248,231,0.65)]">
                         {day} {month} {year}
                     </p>
                 </div>
@@ -254,14 +260,15 @@ function DaySection({ dayKey, dayNum, events }: { dayKey: string; dayNum: number
 }
 
 /* ─── Page ───────────────────────────────────────────────────── */
-const DAY_KEYS = ['2026-11-21', '2026-11-22'] as const;
-const DAY_LABELS: Record<string, string> = { '2026-11-21': 'Day 1', '2026-11-22': 'Day 2' };
+const DAY_KEYS = ['2026-10-30', '2026-10-31'] as const;
+const DAY_LABELS: Record<string, string> = { '2026-10-30': 'Day 1', '2026-10-31': 'Day 2' };
 
 export default function Index({ events, categories }: { events: Event[]; categories: Category[] }) {
     const [search,      setSearch]      = useState('');
     const [selCategory, setSelCategory] = useState('');
     const [selType,     setSelType]     = useState('');
     const [selDay,      setSelDay]      = useState('');
+    const [filtersOpen, setFiltersOpen] = useState(false);
 
     const categoryOptions: Opt[] = categories.map(c => ({ value: c.name, label: c.name }));
     const typeOptions: Opt[]     = [
@@ -293,6 +300,7 @@ export default function Index({ events, categories }: { events: Event[]; categor
 
     const activeDays = DAY_KEYS.filter(k => byDay[k]?.length > 0);
     const hasFilters = !!(search || selCategory || selType || selDay);
+    const activeDropdownFilters = [selCategory, selType].filter(Boolean).length;
     function clearFilters() { setSearch(''); setSelCategory(''); setSelType(''); setSelDay(''); }
 
     const chips: { label: string; clear: () => void }[] = [
@@ -362,7 +370,7 @@ export default function Index({ events, categories }: { events: Event[]; categor
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.55 }}
                     >
-                        21 &amp; 22 November 2026 &nbsp;·&nbsp; NHCE Bengaluru
+                        30 &amp; 31 October 2026 &nbsp;·&nbsp; NHCE Bengaluru
                     </motion.p>
 
                     {/* Day quick-jump tabs */}
@@ -401,10 +409,10 @@ export default function Index({ events, categories }: { events: Event[]; categor
             {/* ── Sticky filter bar ──────────────────────────── */}
             <div className="sticky top-0 z-50 border-b bg-[rgba(8,6,15,0.94)] border-b-[rgba(255,255,255,0.06)] backdrop-blur-[20px]">
                 <div className="mx-auto max-w-6xl px-5 py-3.5">
-                    <div className="flex flex-wrap items-center gap-3">
-                        {/* Search */}
-                        <div className="relative flex-1 min-w-[200px]">
-                            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[rgba(255,248,231,0.25)]">
+                    <div className="flex items-center gap-3">
+                        {/* Search — always full width */}
+                        <div className="relative flex-1">
+                            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[rgba(255,248,231,0.5)]">
                                 <IconSearch />
                             </span>
                             <input type="text" placeholder="Search events…" value={search} onChange={e => setSearch(e.target.value)}
@@ -413,20 +421,57 @@ export default function Index({ events, categories }: { events: Event[]; categor
                                 }`} />
                         </div>
 
-                        <CustomSelect value={selCategory} onChange={setSelCategory} options={categoryOptions} placeholder="All Categories" />
-                        <CustomSelect value={selType}     onChange={setSelType}     options={typeOptions}     placeholder="All Types" />
+                        {/* Desktop: filters shown inline */}
+                        <div className="hidden md:flex items-center gap-3">
+                            <CustomSelect value={selCategory} onChange={setSelCategory} options={categoryOptions} placeholder="All Categories" />
+                            <CustomSelect value={selType}     onChange={setSelType}     options={typeOptions}     placeholder="All Types" />
 
-                        {hasFilters && (
-                            <button onClick={clearFilters}
-                                className="font-raleway flex items-center gap-1.5 rounded-lg px-3 py-2.5 text-xs transition-all hover:bg-white/5 border border-[rgba(255,255,255,0.08)] text-[rgba(255,248,231,0.40)]">
-                                <IconX /> Clear
-                            </button>
-                        )}
+                            {hasFilters && (
+                                <button onClick={clearFilters}
+                                    className="font-raleway flex items-center gap-1.5 rounded-lg px-3 py-2.5 text-xs transition-all hover:bg-white/5 border border-[rgba(255,255,255,0.08)] text-[rgba(255,248,231,0.65)]">
+                                    <IconX /> Clear
+                                </button>
+                            )}
+                        </div>
 
-                        <span className="font-raleway ml-auto hidden text-[11px] md:block text-[rgba(255,248,231,0.25)]">
+                        {/* Mobile: collapsible filter toggle */}
+                        <button onClick={() => setFiltersOpen(o => !o)}
+                            className={`font-raleway relative flex md:hidden items-center gap-1.5 rounded-lg px-3.5 py-2.5 text-xs shrink-0 transition-all ${
+                                filtersOpen || activeDropdownFilters > 0
+                                    ? 'bg-[rgba(255,140,0,0.10)] border border-[rgba(255,140,0,0.45)] text-[#FF8C00]'
+                                    : 'bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.10)] text-[rgba(255,248,231,0.7)]'
+                            }`}>
+                            <IconFilter /> Filters
+                            {activeDropdownFilters > 0 && (
+                                <span className="flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold bg-[#FF8C00] text-[#08060F]">
+                                    {activeDropdownFilters}
+                                </span>
+                            )}
+                        </button>
+
+                        <span className="font-raleway ml-auto hidden text-[11px] md:block text-[rgba(255,248,231,0.5)]">
                             {filtered.length} / {events.length} events
                         </span>
                     </div>
+
+                    {/* Mobile: expanded filter panel */}
+                    {filtersOpen && (
+                        <div className="mt-3 flex flex-col gap-2 md:hidden">
+                            <CustomSelect value={selCategory} onChange={setSelCategory} options={categoryOptions} placeholder="All Categories" />
+                            <CustomSelect value={selType}     onChange={setSelType}     options={typeOptions}     placeholder="All Types" />
+
+                            {hasFilters && (
+                                <button onClick={clearFilters}
+                                    className="font-raleway flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-xs transition-all hover:bg-white/5 border border-[rgba(255,255,255,0.08)] text-[rgba(255,248,231,0.65)]">
+                                    <IconX /> Clear Filters
+                                </button>
+                            )}
+
+                            <span className="font-raleway text-center text-[11px] text-[rgba(255,248,231,0.5)]">
+                                {filtered.length} / {events.length} events
+                            </span>
+                        </div>
+                    )}
 
                     {/* Active chips */}
                     {chips.length > 0 && (
@@ -450,8 +495,8 @@ export default function Index({ events, categories }: { events: Event[]; categor
                     ))
                 ) : (
                     <div className="rounded-2xl border border-dashed border-[rgba(255,255,255,0.07)] px-5 py-28 text-center">
-                        <p className="font-cinzel text-[36px] tracking-widest text-[rgba(255,248,231,0.15)]">NO EVENTS FOUND</p>
-                        <p className="font-raleway mt-2 text-sm text-[rgba(255,248,231,0.28)]">Try adjusting your filters</p>
+                        <p className="font-cinzel text-[36px] tracking-widest text-[rgba(255,248,231,0.4)]">NO EVENTS FOUND</p>
+                        <p className="font-raleway mt-2 text-sm text-[rgba(255,248,231,0.53)]">Try adjusting your filters</p>
                         <button onClick={clearFilters} className="font-raleway mt-4 text-sm transition-colors text-[rgba(255,140,0,0.65)]">
                             Clear all filters →
                         </button>

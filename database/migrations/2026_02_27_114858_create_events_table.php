@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('slug')->unique();
             $table->text('description');
-            $table->foreignId('category_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('category_id')->constrained()->restrictOnDelete();
             $table->string('type'); // individual | group | both
             $table->string('venue');
             $table->date('event_start_date');
@@ -25,6 +25,8 @@ return new class extends Migration
             $table->time('end_time');
             $table->decimal('price', 10, 2);
             $table->decimal('first_price', 10, 2);
+            $table->decimal('second_price', 10, 2)->nullable();
+            $table->decimal('third_price', 10, 2)->nullable();
             $table->integer('min')->nullable();
             $table->integer('max')->nullable();
             $table->integer('max_participants')->nullable();
@@ -33,6 +35,7 @@ return new class extends Migration
             $table->string('banner_image_desktop')->nullable();
             $table->string('banner_image_mobile')->nullable();
             $table->boolean('is_active')->default(false);
+            $table->tinyInteger('difficulty')->default(1); // 1–5 stars
             $table->timestamps();
         });
     }

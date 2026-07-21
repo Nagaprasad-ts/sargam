@@ -2,33 +2,45 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDisplayId;
+use Database\Factories\ParticipantFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class Participant extends Model
 {
-    /** @use HasFactory<\Database\Factories\ParticipantFactory> */
+    /** @use HasFactory<ParticipantFactory> */
     use HasFactory;
+
+    use HasDisplayId;
+    use LogsActivity;
 
     protected $guarded = [];
 
-    protected static function booted(): void
+    protected function casts(): array
     {
-        static::created(function (Participant $participant) {
+        return [
+            'is_primary' => 'boolean',
+        ];
+    }
 
-            if ($participant->registration?->event?->category?->name === 'STANDUP COMEDY') {
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()->logOnlyDirty()->logAll()->logExcept(['created_at', 'updated_at']);
+    }
 
-                $participant->updateQuietly([
-                    'uid' => 'NHI-' . str_pad($participant->id, 8, '0', STR_PAD_LEFT)
-                ]);
-            }
-        });
+    protected static function displayIdPrefix(): string
+    {
+        return 'SRGM-P-';
     }
 
     /**
      * Get the registration that owns the participant.
      */
-    public function registration(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function registration(): BelongsTo
     {
         return $this->belongsTo(Registration::class);
     }

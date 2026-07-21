@@ -1,6 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { motion } from 'motion/react';
 import type { CSSProperties } from 'react';
+import { Mail } from 'lucide-react';
 import Layout from '@/components/Layout';
 import Button from '@/components/ui/Button';
 
@@ -99,7 +100,7 @@ export default function Sponsors() {
                             <span className={`${GRADIENT_TEXT} drop-shadow-[0_0_30px_rgba(255,140,0,0.35)]`}>Sponsors</span>
                         </h1>
 
-                        <p className="font-raleway text-base leading-relaxed max-w-xl text-[rgba(255,248,231,0.4)]">
+                        <p className="font-raleway text-base leading-relaxed max-w-xl text-[rgba(255,248,231,0.65)]">
                             Sargam 2026 is made possible by the generous support of our sponsors.
                             Join us in celebrating India's finest cultural talent.
                         </p>
@@ -142,27 +143,16 @@ export default function Sponsors() {
                                 {sponsors.map((sp, si) => (
                                     <motion.div
                                         key={si}
-                                        className="flex flex-col items-center justify-center gap-3 px-6 py-8 rounded-sm bg-[rgba(255,248,231,0.02)] border border-[color:color-mix(in_srgb,var(--accent)_18%,transparent)] border-t-2 border-t-[color:color-mix(in_srgb,var(--accent)_60%,transparent)]"
+                                        className="w-24 h-24 rounded-sm flex items-center justify-center bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] border border-[color:color-mix(in_srgb,var(--accent)_25%,transparent)]"
                                         initial={{ opacity: 0, y: 16 }}
                                         whileInView={{ opacity: 1, y: 0 }}
                                         viewport={{ once: true }}
                                         transition={{ duration: 0.4, delay: si * 0.06 }}
                                         whileHover={{ y: -4, transition: { duration: 0.2 } }}
                                     >
-                                        {/* Logo placeholder */}
-                                        <div className="w-16 h-16 rounded-sm flex items-center justify-center bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] border border-[color:color-mix(in_srgb,var(--accent)_25%,transparent)]">
-                                            <span className="font-cinzel text-xl leading-none text-[color:var(--accent)]">
-                                                {sp.abbr}
-                                            </span>
-                                        </div>
-                                        <span className="font-raleway text-sm text-center leading-snug text-[rgba(255,248,231,0.6)]">
-                                            {sp.name}
+                                        <span className="font-cinzel text-2xl leading-none text-[color:var(--accent)]">
+                                            {sp.abbr}
                                         </span>
-                                        {sp.desc && (
-                                            <span className="font-raleway text-[10px] text-center tracking-[0.1em] text-[rgba(255,215,0,0.4)]">
-                                                {sp.desc}
-                                            </span>
-                                        )}
                                     </motion.div>
                                 ))}
                             </div>
@@ -208,7 +198,7 @@ export default function Sponsors() {
                                     <span className="font-cinzel lowercase text-lg leading-none text-[#FFF8E7]">
                                         {title}
                                     </span>
-                                    <span className="font-raleway text-sm leading-relaxed text-[rgba(255,248,231,0.45)]">
+                                    <span className="font-raleway text-sm leading-relaxed text-[rgba(255,248,231,0.7)]">
                                         {desc}
                                     </span>
                                 </div>
@@ -232,13 +222,16 @@ export default function Sponsors() {
                             <h3 className="font-cinzel lowercase leading-none text-[clamp(1.5rem,3vw,2.2rem)] text-[#FFF8E7]">
                                 Interested in Sponsoring?
                             </h3>
-                            <p className="font-raleway text-sm text-[rgba(255,248,231,0.4)]">
+                            <p className="font-raleway text-sm text-[rgba(255,248,231,0.65)]">
                                 Reach out to us and we'll share our sponsorship brochure.
                             </p>
                         </div>
 
-                        <Button href="mailto:sargam@newhorizonindia.edu" external variant="gold" className="shrink-0">
-                            Contact Us →
+                        <Button href="mailto:sargamfest@newhorizonindia.edu" external variant="gold" className="shrink-0">
+                            <span className="flex items-center gap-2">
+                                <Mail size={15} strokeWidth={2} />
+                                Contact Us
+                            </span>
                         </Button>
                     </motion.div>
                 </div>

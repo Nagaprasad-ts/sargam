@@ -4,15 +4,15 @@ namespace App\Filament\Resources\Participants\Tables;
 
 use App\Exports\ParticipantsExport;
 use Filament\Actions\Action;
-use Maatwebsite\Excel\Facades\Excel;
-use Illuminate\Support\Facades\Auth;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
-use Filament\Tables\Table;
-
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ParticipantsTable
 {
@@ -20,13 +20,14 @@ class ParticipantsTable
     {
         return $table
             ->columns([
-                TextColumn::make('registration.id')
+                TextColumn::make('registration.display_id')
                     ->label('Reg ID')
                     ->sortable(),
-                TextColumn::make('uid')
+                TextColumn::make('display_id')
                     ->label('Participant ID')
                     ->sortable()
-                    ->searchable(),
+                    ->searchable()
+                    ->copyable(),
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
@@ -36,6 +37,12 @@ class ParticipantsTable
                 TextColumn::make('student_id')
                     ->label('USN')
                     ->searchable(),
+                TextColumn::make('college_name')
+                    ->label('College')
+                    ->searchable(),
+                IconColumn::make('is_primary')
+                    ->label('Primary')
+                    ->boolean(),
             ])
             ->filters([
                 //
@@ -51,7 +58,7 @@ class ParticipantsTable
                     ->color('success')
                     ->action(fn () => Excel::download(
                         new ParticipantsExport(true),
-                        'participants-paid-' . now()->format('d-m-Y') . '.xlsx'
+                        'participants-paid-'.now()->format('d-m-Y').'.xlsx'
                     )),
 
                 Action::make('export_all')
@@ -61,7 +68,7 @@ class ParticipantsTable
                     ->visible(fn () => Auth::user()?->hasRole('super_admin'))
                     ->action(fn () => Excel::download(
                         new ParticipantsExport(false),
-                        'participants-all-' . now()->format('d-m-Y') . '.xlsx'
+                        'participants-all-'.now()->format('d-m-Y').'.xlsx'
                     )),
             ])
             ->toolbarActions([

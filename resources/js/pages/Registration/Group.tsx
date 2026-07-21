@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Head, useForm, Link, router } from '@inertiajs/react';
 import axios from 'axios';
-import { Trash2 } from 'lucide-react';
+import { CreditCard, Loader2, Trash2, UserPlus } from 'lucide-react';
 import React, { useEffect } from 'react';
 import Layout from '@/components/Layout';
 import Button from '@/components/ui/Button';
@@ -17,11 +17,7 @@ export default function Group({ event, category }: GroupProps) {
     const { data, setData, post, processing, errors, setError } = useForm({
         event_id: event.id,
         registration_type: 'group',
-        team_name: '',
-        college_name: '',
-        contact_email: '',
-        contact_phone: '',
-        participants: Array.from({ length: minParticipants }, () => ({ name: '', email: '', phone: '', student_id: '' })),
+        participants: Array.from({ length: minParticipants }, () => ({ name: '', email: '', phone: '', student_id: '', college_name: '' })),
     });
 
     const isStandupComedy = category?.name === 'STANDUP COMEDY';
@@ -42,7 +38,7 @@ export default function Group({ event, category }: GroupProps) {
 
     const addParticipant = () => {
         if (maxParticipants && data.participants.length >= maxParticipants) { alert(`Maximum ${maxParticipants} participants allowed.`); return; }
-        setData('participants', [...data.participants, { name: '', email: '', phone: '', student_id: '' }]);
+        setData('participants', [...data.participants, { name: '', email: '', phone: '', student_id: '', college_name: '' }]);
     };
 
     const removeParticipant = (index: number) => {
@@ -66,7 +62,7 @@ export default function Group({ event, category }: GroupProps) {
             if (response.data.mock_payment) {
                 if (response.data.debug_error) alert(`Razorpay Error: ${response.data.debug_error}\n\nFalling back to mock payment for development.`);
                 else alert('Mock payment successful for development.');
-                router.visit(`/registration/success/${response.data.registration_id}`);
+                router.visit(response.data.redirect_url);
                 return;
             }
             const options = {
@@ -78,19 +74,19 @@ export default function Group({ event, category }: GroupProps) {
                 order_id: response.data.razorpay_order_id,
                 handler: async function (paymentResponse: any) {
                     try {
-                        await axios.post('/registration/verify', {
+                        const verifyResponse = await axios.post('/registration/verify', {
                             razorpay_order_id:   response.data.razorpay_order_id,
                             razorpay_payment_id: paymentResponse.razorpay_payment_id,
                             razorpay_signature:  paymentResponse.razorpay_signature,
                             registration_id:     response.data.registration_id,
                         });
-                        router.visit(`/registration/success/${response.data.registration_id}`);
+                        router.visit(verifyResponse.data.redirect_url);
                     } catch (err) {
                         alert('Payment verification failed. Please contact support with your payment ID: ' + paymentResponse.razorpay_payment_id);
                     }
                 },
                 prefill: { name: response.data.contact_name, email: response.data.contact_email, contact: response.data.contact_phone },
-                theme: { color: '#E91E8C' },
+                theme: { color: '#FF8C00' },
             };
             const rzp = new (window as any).Razorpay(options);
             rzp.open();
@@ -101,7 +97,7 @@ export default function Group({ event, category }: GroupProps) {
             } else if (error.response && error.response.data.error) {
                 alert(error.response.data.error);
                 if (error.response.data.registration_id && error.response.data.mock_payment)
-                    router.visit(`/registration/success/${error.response.data.registration_id}`);
+                    router.visit(error.response.data.redirect_url);
             } else {
                 console.error('Registration failed:', error);
                 alert('Registration failed. Please try again.');
@@ -124,95 +120,76 @@ export default function Group({ event, category }: GroupProps) {
                     </Link>
 
                     <div className="mb-10 text-center">
-                        <span className="font-cinzel mb-4 inline-block rounded px-4 py-2 text-[9px] lowercase tracking-widest bg-[rgba(233,30,140,0.1)] border border-[rgba(233,30,140,0.3)] text-[#E91E8C]">
-                            Group Registration
-                        </span>
-                        <h1 className="font-cinzel mt-3 leading-none tracking-widest text-[#FFF8E7] text-[clamp(32px,7vw,56px)]">
+                        <h1 className="font-cinzel leading-none tracking-widest text-[#FFF8E7] text-[clamp(32px,7vw,56px)]">
                             {event.name}
                         </h1>
                         {event.type === 'both' && (
-                            <p className="mt-3 text-sm text-[#FFF8E7]/40">
+                            <p className="mt-3 text-sm text-[#FFF8E7]/55">
                                 Need to register individually?{' '}
-                                <Link href={`/registration/individual/${event.slug}`} className="font-bold transition-colors hover:text-[#FFF8E7]/70 text-[#FF8C00]">
+                                <Link href={`/registration/individual/${event.slug}`} className="font-bold transition-colors hover:text-[#FFF8E7]/85 text-[#FF8C00]">
                                     Switch to Individual Registration
                                 </Link>
                             </p>
                         )}
                     </div>
 
-                    <div className="neon-card rounded-2xl p-5 md:p-10 border-[rgba(233,30,140,0.25)]">
-                        <div className="mb-8 h-px w-full bg-[linear-gradient(to_right,#E91E8C,transparent)]" />
+                    <div className="px-0 py-5 md:px-10 md:py-10">
+                        <div className="mb-8 h-px w-full bg-[linear-gradient(to_right,#FF8C00,transparent)]" />
 
                         <form onSubmit={submit} className="space-y-10">
 
-                            {/* Team Details */}
-                            <div>
-                                <p className="font-cinzel mb-5 text-xs lowercase tracking-[4px] text-[#E91E8C]">Team Details</p>
-                                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-
-                                    <div className="space-y-2">
-                                        <label className="font-cinzel block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Team Name</label>
-                                        <input type="text" className="neon-input" placeholder="Enter your team name" value={data.team_name} onChange={(e) => setData('team_name', e.target.value)} required />
-                                        {errors.team_name && <p className="font-cinzel text-[9px] lowercase tracking-wider text-[#ff6b6b]">{errors.team_name}</p>}
-                                    </div>
-
-                                    <div className="space-y-2">
-                                        <label className="font-cinzel block text-xs lowercase tracking-widest text-[#FFF8E7]/80">College Name</label>
-                                        <input type="text" className="neon-input" placeholder="Your College Name" value={data.college_name} onChange={(e) => setData('college_name', e.target.value)} required />
-                                        {errors.college_name && <p className="font-cinzel text-[9px] lowercase tracking-wider text-[#ff6b6b]">{errors.college_name}</p>}
-                                    </div>
-
-                                    <div className="space-y-2">
-                                        <label className="font-cinzel block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Contact Email</label>
-                                        <input type="email" className="neon-input" placeholder="Enter your email" value={data.contact_email} onChange={(e) => setData('contact_email', e.target.value)} required />
-                                        {errors.contact_email && <p className="font-cinzel text-[9px] lowercase tracking-wider text-[#ff6b6b]">{errors.contact_email}</p>}
-                                    </div>
-
-                                    <div className="space-y-2">
-                                        <label className="font-cinzel block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Contact Phone</label>
-                                        <input type="tel" inputMode="numeric" pattern="[0-9]{10}" title="Phone number must be exactly 10 digits" className="neon-input" placeholder="Enter your phone number" value={data.contact_phone} onChange={(e) => setData('contact_phone', e.target.value)} required />
-                                        {errors.contact_phone && <p className="font-cinzel text-[9px] lowercase tracking-wider text-[#ff6b6b]">{errors.contact_phone}</p>}
-                                    </div>
-                                </div>
-                            </div>
-
                             {/* Participants */}
-                            <div className="border-t pt-8 border-[rgba(233,30,140,0.15)]">
-                                <div className="mb-6 flex items-center justify-between">
-                                    <p className="font-cinzel text-[10px] md:text-xs lowercase tracking-[4px] text-[#E91E8C]">
+                            <div>
+                                <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                                    <p className="font-cinzel text-sm lowercase tracking-[3px] text-[#FF8C00]">
                                         Team Members ({data.participants.length}/{maxParticipants || '∞'})
                                     </p>
                                     <Button type="button" onClick={addParticipant} disabled={!!(event.max && data.participants.length >= event.max)}
-                                        variant="purple" size="none" className="disabled:cursor-not-allowed disabled:opacity-40 px-[14px] py-[6px] text-[10px]">
-                                        + ADD MEMBER
+                                        size="none" className="disabled:cursor-not-allowed disabled:opacity-40 px-4 py-2 text-[11px]">
+                                        <span className="flex items-center gap-1.5">
+                                            <UserPlus size={13} strokeWidth={2} />
+                                            ADD MEMBER
+                                        </span>
                                     </Button>
                                 </div>
 
                                 <div className="space-y-5">
                                     {data.participants.map((participant, index) => (
-                                        <div key={index} className="relative rounded-xl p-5 bg-[rgba(233,30,140,0.04)] border border-[rgba(233,30,140,0.15)]">
-                                            <p className="font-cinzel mb-4 text-xs lowercase tracking-widest text-[#E91E8C]">Member {index + 1}</p>
+                                        <div key={index} className="relative rounded-xl p-5 md:p-6 bg-[rgba(255,140,0,0.05)] border border-[rgba(255,140,0,0.2)] border-l-2 border-l-[#FF8C00]/60">
+                                            <p className="font-cinzel mb-5 flex items-center gap-2.5 text-sm lowercase tracking-widest text-[#FF8C00]">
+                                                Member {index + 1}
+                                                {index === 0 && (
+                                                    <span className="font-raleway rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider bg-[rgba(255,140,0,0.18)] text-[#FFD700]">
+                                                        Primary
+                                                    </span>
+                                                )}
+                                            </p>
 
-                                            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                                            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                                                 <div className="space-y-2">
-                                                    <label className="font-cinzel block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Name</label>
+                                                    <label className="font-cinzel block text-sm lowercase tracking-wide text-[#FFF8E7]/90">Name</label>
                                                     <input type="text" className="neon-input" placeholder="Full Name" value={participant.name} onChange={(e) => updateParticipant(index, 'name', e.target.value)} required />
-                                                    {(errors as any)[`participants.${index}.name`] && <p className="font-cinzel text-[9px] lowercase tracking-wider text-[#ff6b6b]">{(errors as any)[`participants.${index}.name`]}</p>}
+                                                    {(errors as any)[`participants.${index}.name`] && <p className="font-raleway text-xs text-[#ff6b6b]">{(errors as any)[`participants.${index}.name`]}</p>}
                                                 </div>
                                                 <div className="space-y-2">
-                                                    <label className="font-cinzel block text-xs lowercase tracking-widest text-[#FFF8E7]/80">ID / USN</label>
+                                                    <label className="font-cinzel block text-sm lowercase tracking-wide text-[#FFF8E7]/90">ID / USN</label>
                                                     <input type="text" className="neon-input" placeholder="1NHXXXXXX" value={participant.student_id} onChange={(e) => updateParticipant(index, 'student_id', e.target.value)} required />
-                                                    {(errors as any)[`participants.${index}.student_id`] && <p className="font-cinzel text-[9px] lowercase tracking-wider text-[#ff6b6b]">{(errors as any)[`participants.${index}.student_id`]}</p>}
+                                                    {(errors as any)[`participants.${index}.student_id`] && <p className="font-raleway text-xs text-[#ff6b6b]">{(errors as any)[`participants.${index}.student_id`]}</p>}
                                                 </div>
                                                 <div className="space-y-2">
-                                                    <label className="font-cinzel block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Email</label>
+                                                    <label className="font-cinzel block text-sm lowercase tracking-wide text-[#FFF8E7]/90">Email</label>
                                                     <input type="email" className="neon-input" placeholder="member@example.com" value={participant.email} onChange={(e) => updateParticipant(index, 'email', e.target.value)} required />
-                                                    {(errors as any)[`participants.${index}.email`] && <p className="font-cinzel text-[9px] lowercase tracking-wider text-[#ff6b6b]">{(errors as any)[`participants.${index}.email`]}</p>}
+                                                    {(errors as any)[`participants.${index}.email`] && <p className="font-raleway text-xs text-[#ff6b6b]">{(errors as any)[`participants.${index}.email`]}</p>}
                                                 </div>
                                                 <div className="space-y-2">
-                                                    <label className="font-cinzel block text-xs lowercase tracking-widest text-[#FFF8E7]/80">Phone</label>
+                                                    <label className="font-cinzel block text-sm lowercase tracking-wide text-[#FFF8E7]/90">College Name</label>
+                                                    <input type="text" className="neon-input" placeholder="Your College Name" value={participant.college_name} onChange={(e) => updateParticipant(index, 'college_name', e.target.value)} required />
+                                                    {(errors as any)[`participants.${index}.college_name`] && <p className="font-raleway text-xs text-[#ff6b6b]">{(errors as any)[`participants.${index}.college_name`]}</p>}
+                                                </div>
+                                                <div className="space-y-2">
+                                                    <label className="font-cinzel block text-sm lowercase tracking-wide text-[#FFF8E7]/90">Phone</label>
                                                     <input type="tel" inputMode="numeric" pattern="[0-9]{10}" title="Phone number must be exactly 10 digits" className="neon-input" placeholder="9876543210" value={participant.phone} onChange={(e) => updateParticipant(index, 'phone', e.target.value)} required />
-                                                    {(errors as any)[`participants.${index}.phone`] && <p className="font-cinzel text-[9px] lowercase tracking-wider text-[#ff6b6b]">{(errors as any)[`participants.${index}.phone`]}</p>}
+                                                    {(errors as any)[`participants.${index}.phone`] && <p className="font-raleway text-xs text-[#ff6b6b]">{(errors as any)[`participants.${index}.phone`]}</p>}
                                                 </div>
                                             </div>
 
@@ -227,16 +204,19 @@ export default function Group({ event, category }: GroupProps) {
                             </div>
 
                             {/* Payment */}
-                            <div className="flex flex-col md:flex-row items-center justify-between gap-6 border-t pt-8 border-[rgba(233,30,140,0.15)]">
+                            <div className="flex flex-col md:flex-row items-center justify-between gap-6 border-t pt-8 border-[rgba(255,140,0,0.15)]">
                                 <div className='flex flex-col justify-center items-center md:items-start'>
-                                    <p className="font-cinzel mb-1 text-[9px] lowercase tracking-widest text-[#FFF8E7]/80">Payable Amount</p>
-                                    <div className="font-cinzel text-4xl text-[#E91E8C] [text-shadow:0_0_15px_#E91E8C]">
+                                    <p className="font-cinzel mb-1 text-xs lowercase tracking-widest text-[#FFF8E7]/90">Payable Amount</p>
+                                    <div className="font-cinzel text-4xl text-[#FF8C00] [text-shadow:0_0_15px_#FF8C00]">
                                         ₹{totalPrice.toLocaleString()}
                                     </div>
                                 </div>
-                                <Button type="submit" disabled={processing} variant="purple" size="none"
+                                <Button type="submit" disabled={processing} size="none"
                                     className={`w-full md:w-auto px-9 py-[14px] text-[13px] ${processing ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}>
-                                    {processing ? 'PROCESSING...' : 'PROCEED TO PAY →'}
+                                    <span className="flex items-center justify-center gap-2">
+                                        {processing ? <Loader2 size={15} strokeWidth={2} className="animate-spin" /> : <CreditCard size={15} strokeWidth={2} />}
+                                        {processing ? 'PROCESSING...' : 'PROCEED TO PAY'}
+                                    </span>
                                 </Button>
                             </div>
                         </form>

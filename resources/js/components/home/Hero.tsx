@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { useState, useEffect  } from 'react';
 import type {CSSProperties} from 'react';
+import { FileText, Ticket } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import type { Event } from '@/types/event';
 
@@ -135,7 +136,7 @@ function StatCard({ value, label, delay = 0, dir = 'left' }:
                 <div className="font-raleway font-semibold text-2xl leading-none tracking-wide text-[#FFD700] [text-shadow:0_0_18px_rgba(255,215,0,0.45)]">
                     {value}
                 </div>
-                <div className="font-raleway text-[10px] uppercase tracking-[3px] mt-0.5 text-[rgba(255,215,0,0.45)]">
+                <div className="font-raleway text-[10px] uppercase tracking-[3px] mt-0.5 text-[rgba(255,215,0,0.7)]">
                     {label}
                 </div>
             </div>
@@ -226,7 +227,7 @@ export default function Hero({ events }: { events: Event[] }) {
 
             {/* ── 4. Left stat panel — desktop only ──────── */}
             <div className="hidden md:flex flex-col gap-5 absolute left-6 xl:left-14 top-1/2 -translate-y-1/2 z-20">
-                <StatCard value="21-22 Nov" label="Event Date" delay={2.2} dir="left" />
+                <StatCard value="30-31 Oct" label="Event Date" delay={2.2} dir="left" />
                 <StatCard value="NHCE"   label="Bengaluru"  delay={2.3} dir="left" />
             </div>
 
@@ -250,14 +251,14 @@ export default function Hero({ events }: { events: Event[] }) {
                     transition={{ duration: 0.55, ease: 'easeOut', delay: 2.2 }}
                 >
                     {[
-                        { v: '21-22 Nov',                        l: 'Date'  },
+                        { v: '30-31 Oct',                        l: 'Date'  },
                         { v: 'NHCE',                          l: 'Venue' },
                         { v: String(events.length || '—'),    l: 'Events' },
                         { v: '₹20L',                         l: 'Prize' },
                     ].map(({ v, l }) => (
                         <div key={l} className="flex flex-col items-center px-4 py-2 gap-0.5">
                             <span className="font-raleway font-semibold text-lg leading-none tracking-wide text-[#FFD700] [text-shadow:0_0_12px_rgba(255,215,0,0.4)]">{v}</span>
-                            <span className="font-raleway text-[9px] uppercase tracking-[2px] text-[rgba(255,215,0,0.45)]">{l}</span>
+                            <span className="font-raleway text-[9px] uppercase tracking-[2px] text-[rgba(255,215,0,0.7)]">{l}</span>
                         </div>
                     ))}
                 </motion.div>
@@ -265,16 +266,22 @@ export default function Hero({ events }: { events: Event[] }) {
 
             {/* 4. CTA buttons — last to appear */}
             <motion.div
-                className="flex items-center gap-4 flex-wrap justify-center px-4 pb-8"
+                className="flex flex-nowrap items-center justify-center gap-2 sm:gap-4 px-4 pb-8"
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: 'easeOut', delay: 2.5 }}
             >
-                <Button href="/events" variant="gold" size="none" className="px-[30px] py-[10px] text-[11px] tracking-[0.22em]">
-                    All Events
+                <Button href="/events" variant="gold" size="none" className="px-4 sm:px-[30px] py-2 sm:py-[10px] text-[9px] sm:text-[11px] tracking-[0.15em] sm:tracking-[0.22em]">
+                    <span className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                        <Ticket size={13} strokeWidth={2} className="shrink-0" />
+                        All Events
+                    </span>
                 </Button>
-                <Button href="/brochure" size="none" className="px-[30px] py-[10px] text-[11px] tracking-[0.22em]">
-                    View Brochure →
+                <Button href="/brochure" size="none" className="px-4 sm:px-[30px] py-2 sm:py-[10px] text-[9px] sm:text-[11px] tracking-[0.15em] sm:tracking-[0.22em]">
+                    <span className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                        <FileText size={13} strokeWidth={2} className="shrink-0" />
+                        View Brochure
+                    </span>
                 </Button>
             </motion.div>
 

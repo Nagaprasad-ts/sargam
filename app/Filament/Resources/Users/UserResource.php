@@ -22,6 +22,8 @@ class UserResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserPlus;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Admin Controls';
+
     public static function form(Schema $schema): Schema
     {
         return UserForm::configure($schema);

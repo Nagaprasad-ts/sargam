@@ -366,7 +366,9 @@ body {
     position: absolute;
     border-radius: 50%;
     pointer-events: none;
-    animation: petal-drift linear infinite;
+    animation-name: petal-drift;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
 }
 
 /* ── Timeline ──────────────────────────────────────────────── */
@@ -390,13 +392,13 @@ body {
     font-size: 16px;
     font-family: 'Raleway', sans-serif;
     background: rgba(255, 248, 231, 0.03);
-    border: 1px solid rgba(233, 30, 140, 0.2);
+    border: 1px solid rgba(255, 140, 0, 0.2);
     color: #FFF8E7;
     outline: none;
     transition: all 0.3s;
 }
 .neon-input:focus {
-    border-color: var(--purple);
-    box-shadow: 0 0 15px rgba(233, 30, 140, 0.2);
+    border-color: var(--pink);
+    box-shadow: 0 0 15px rgba(255, 140, 0, 0.2);
 }
-.neon-input::placeholder { color: rgba(255, 248, 231, 0.3); }
+.neon-input::placeholder { color: rgba(255, 248, 231, 0.4); }

@@ -13,11 +13,15 @@ return new class extends Migration
     {
         Schema::create('participants', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('registration_id')->constrained()->cascadeOnDelete();
+            $table->string('display_id')->unique();
+            $table->string('uid')->nullable()->unique();
+            $table->foreignId('registration_id')->constrained()->restrictOnDelete();
             $table->string('name');
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
             $table->string('student_id')->nullable(); // usn
+            $table->string('college_name')->nullable();
+            $table->boolean('is_primary')->default(false);
             $table->timestamps();
         });
     }

@@ -21,8 +21,8 @@ class EventSeeder extends Seeder
         // 4★ → fee:850,  I:25000,  II:20000, III:15000
         // 5★ → fee:3000, I:100000, II:50000, III:null
 
-        $D1 = '2026-11-21'; // Day 1 — Saturday
-        $D2 = '2026-11-22'; // Day 2 — Sunday
+        $D1 = '2026-10-30'; // Day 1 — Friday
+        $D2 = '2026-10-31'; // Day 2 — Saturday
 
         $events = [
             // ── Day 1 · 1 Star ────────────────────────────────────────
@@ -299,6 +299,6 @@ class EventSeeder extends Seeder
             );
         }
 
-        $this->command->info('Seeded 20 events: 10 on Day 1 (21 Nov), 10 on Day 2 (22 Nov).');
+        $this->command->info('Seeded 20 events: 10 on Day 1 (30 Oct), 10 on Day 2 (31 Oct).');
     }
 }

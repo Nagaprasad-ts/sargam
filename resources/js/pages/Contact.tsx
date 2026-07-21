@@ -2,14 +2,15 @@ import { Head, router } from '@inertiajs/react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
+import { Send } from 'lucide-react';
 import Layout from '@/components/Layout';
 import Button from '@/components/ui/Button';
 
 const CONTACT_DETAILS = [
     {
         label: 'Email',
-        value: 'sargam@newhorizonindia.edu',
-        href: 'mailto:sargam@newhorizonindia.edu',
+        value: 'sargamfest@newhorizonindia.edu',
+        href: 'mailto:sargamfest@newhorizonindia.edu',
         accent: '#FFD700',
     },
     {
@@ -26,7 +27,7 @@ const CONTACT_DETAILS = [
     },
     {
         label: 'Date',
-        value: '21 & 22 November 2026',
+        value: '30 & 31 October 2026',
         href: null,
         accent: '#FF8C00',
     },
@@ -92,7 +93,7 @@ export default function Contact() {
                                 <span className={GRADIENT_TEXT}>Connect</span>
                             </h1>
 
-                            <p className="font-raleway text-base leading-relaxed max-w-sm text-[rgba(255,248,231,0.4)]">
+                            <p className="font-raleway text-base leading-relaxed max-w-sm text-[rgba(255,248,231,0.65)]">
                                 Whether it's registrations, sponsorships, stall enquiries, or just a question —
                                 we're here for you.
                             </p>
@@ -108,7 +109,7 @@ export default function Contact() {
                             {CONTACT_DETAILS.map(({ label, value, href, accent }) => (
                                 <motion.div
                                     key={label}
-                                    className="group flex items-start gap-5 py-5 border-b border-b-[rgba(255,215,0,0.07)]"
+                                    className="group flex items-start gap-3.5 sm:gap-5 py-3.5 sm:py-5 border-b border-b-[rgba(255,215,0,0.07)]"
                                     style={{ '--accent': accent } as CSSProperties}
                                     variants={{
                                         hidden:  { opacity: 0, x: -16 },
@@ -119,7 +120,7 @@ export default function Contact() {
                                     <div className="w-0.5 self-stretch rounded-full mt-1 shrink-0 bg-[linear-gradient(to_bottom,var(--accent),transparent)]" />
 
                                     <div className="flex flex-col gap-1 flex-1">
-                                        <span className="font-raleway text-[9px] uppercase tracking-[0.25em] text-[rgba(255,215,0,0.4)]">
+                                        <span className="font-raleway text-[10px] sm:text-[9px] uppercase tracking-[0.25em] text-[rgba(255,215,0,0.65)]">
                                             {label}
                                         </span>
                                         {href ? (
@@ -127,12 +128,12 @@ export default function Contact() {
                                                 href={href}
                                                 target={href.startsWith('http') ? '_blank' : undefined}
                                                 rel="noreferrer"
-                                                className="font-raleway text-sm leading-relaxed whitespace-pre-line transition-colors duration-200 text-[rgba(255,248,231,0.7)] hover:text-[color:var(--accent)]"
+                                                className="font-raleway text-base sm:text-sm leading-relaxed whitespace-pre-line transition-colors duration-200 text-[rgba(255,248,231,0.7)] hover:text-[color:var(--accent)]"
                                             >
                                                 {value}
                                             </a>
                                         ) : (
-                                            <span className="font-raleway text-sm leading-relaxed whitespace-pre-line text-[rgba(255,248,231,0.7)]">
+                                            <span className="font-raleway text-base sm:text-sm leading-relaxed whitespace-pre-line text-[rgba(255,248,231,0.7)]">
                                                 {value}
                                             </span>
                                         )}
@@ -150,7 +151,7 @@ export default function Contact() {
                         transition={{ duration: 0.8, delay: 0.25, ease: 'easeOut' }}
                     >
                         <div className="flex flex-col gap-1">
-                            <span className="font-raleway text-[10px] uppercase tracking-[0.3em] text-[rgba(255,140,0,0.5)]">Send a Message</span>
+                            <span className="font-raleway text-[10px] uppercase tracking-[0.3em] text-[rgba(255,140,0,0.75)]">Send a Message</span>
                             <h2 className="font-cinzel lowercase leading-none text-5xl text-[#FFF8E7]">
                                 Reach Out
                             </h2>
@@ -185,7 +186,10 @@ export default function Contact() {
                                 display="block"
                                 className="py-4 font-raleway text-xs uppercase tracking-[0.25em] disabled:opacity-40"
                             >
-                                {busy ? 'Sending…' : 'Send Message →'}
+                                <span className="flex items-center justify-center gap-2">
+                                    <Send size={14} strokeWidth={2} />
+                                    {busy ? 'Sending…' : 'Send Message'}
+                                </span>
                             </Button>
                         </form>
 

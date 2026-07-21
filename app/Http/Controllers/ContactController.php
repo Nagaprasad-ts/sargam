@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
-use App\Models\Category;
 use Inertia\Inertia;
 use Inertia\Response;
 use App\Models\ContactMessage;

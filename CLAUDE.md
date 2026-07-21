@@ -81,17 +81,19 @@ Admin panel lives at `/admin` via Filament, completely separate from the public-
 Category → Events (many)
 Event → Registrations (many)
 Registration → Participants (many)
+
+BulkRegistration → BulkParticipants (many)   [fully separate from Registration/Participant]
 ```
 
 **Registration types** (stored on both Event and Registration): `individual`, `group`, `both`, `duo`.
 
 **Payment flow**: Registration created → Razorpay order created → frontend opens Razorpay modal → `RegistrationController@verify` checks signature → marks `payment_status = paid` → redirect to success page. Webhooks handled in `PaymentController`.
 
-**Participant UIDs**: Auto-generated in `Participant::boot()` for STANDUP COMEDY category as `NHI-{id_padded_8}`.
+**Bulk registration** (`BulkRegistrationController`, `BulkRegistration`/`BulkParticipant` models): a college pays one flat fee (`config('razorpay.bulk_registration_fee')`) covering every event, independent of the normal per-event Registration flow. It intentionally does **not** create `Registration`/`Participant` rows — event coordinators fill in `BulkParticipant` entries (one per event) directly via `BulkParticipantsRelationManager` on the Bulk Registration admin view page, scoped to their assigned event(s) via `Event::visibleEventIdsFor()`. `BulkParticipantResource` exists only to give Shield a permission-checkbox group for `BulkParticipant`; it's hidden from navigation (`shouldRegisterNavigation() => false`) since it's only ever used through the relation manager.
 
 **Date serialization**: `Event` model uses `'date:Y-m-d'` cast (not plain `'date'`) for `event_start_date` and `event_end_date`. The plain `'date'` cast causes IST→UTC timezone shift in JSON output, breaking frontend date comparisons. Always use `'date:Y-m-d'` for date-only fields.
 
-**Event days**: Day 1 = `2026-11-21` (Friday), Day 2 = `2026-11-22` (Saturday). Frontend groups events by `event_start_date.slice(0, 10)` — never use `startsWith` on the full ISO timestamp.
+**Event days**: Day 1 = `2026-10-30` (Friday), Day 2 = `2026-10-31` (Saturday). Frontend groups events by `event_start_date.slice(0, 10)` — never use `startsWith` on the full ISO timestamp.
 
 ### Frontend Conventions
 
@@ -105,8 +107,11 @@ Registration → Participants (many)
 
 ### Filament Admin
 
-- Shield (`BezhanSalleh/FilamentShield`) handles role-based permissions
+- Shield (`BezhanSalleh/FilamentShield`) handles role-based permissions. Permission checkboxes on a role only appear for models backed by a real registered `Resource` class — a relation-manager-only model (e.g. `BulkParticipant`) needs its own hidden (`shouldRegisterNavigation() => false`) resource purely so Shield can generate `ViewAny`/`Create`/`Update`/etc. permissions for it.
 - Each resource separates concerns: Form schema, Infolist schema, and Table definition live in `Schemas/` and `Tables/` sub-folders, not inline in the resource class
+- **Roles**: `super_admin`, `core-team`, `event-coordinator`. Coordinators are scoped to their assigned events via `Event::coordinators()` (pivot `event_coordinators`) and `Event::visibleEventIdsFor(Auth::user())` (returns `null` = unrestricted for super_admin/core-team, or an array of event IDs to filter by for coordinators) — apply this in `getEloquentQuery()` on any resource/widget that lists Registrations/Participants/Events.
+- Filament's `RelationManager::isReadOnly()` defaults to `true` whenever the relation manager renders on a `ViewRecord` page (not `EditRecord`) — if a role only has `View` (not `Update`) permission on the parent resource, its Create/Edit actions in child relation managers silently disappear even with correct model-level permissions, unless `isReadOnly()` is overridden to `false`.
+- Dashboard widgets live in `app/Filament/Widgets/`, registered in `AdminPanelProvider::panel()->widgets([...])`; order is controlled by each widget's `protected static ?int $sort` (lower = higher on the page).
 
 ## Environment
 

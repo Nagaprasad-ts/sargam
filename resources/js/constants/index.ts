@@ -149,7 +149,7 @@ export const VENUE_INFO = [
     {
         icon: '📧',
         label: 'EMAIL',
-        value: 'sargam@newhorizonindia.edu',
+        value: 'sargamfest@newhorizonindia.edu',
     },
 ];
 

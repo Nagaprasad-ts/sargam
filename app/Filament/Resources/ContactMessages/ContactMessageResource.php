@@ -2,8 +2,6 @@
 
 namespace App\Filament\Resources\ContactMessages;
 
-use App\Filament\Resources\ContactMessages\Pages\CreateContactMessage;
-use App\Filament\Resources\ContactMessages\Pages\EditContactMessage;
 use App\Filament\Resources\ContactMessages\Pages\ListContactMessages;
 use App\Filament\Resources\ContactMessages\Pages\ViewContactMessage;
 use App\Filament\Resources\ContactMessages\Schemas\ContactMessageForm;
@@ -22,7 +20,8 @@ class ContactMessageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedEnvelope;
 
-    
+    protected static string|\UnitEnum|null $navigationGroup = 'Contact Us';
+
     public static function canCreate(): bool
     {
         return false;
@@ -64,7 +63,7 @@ class ContactMessageResource extends Resource
     {
         return [
             'index' => ListContactMessages::route('/'),
-            'view'  => ViewContactMessage::route('/{record}'),
+            'view' => ViewContactMessage::route('/{record}'),
         ];
     }
 }

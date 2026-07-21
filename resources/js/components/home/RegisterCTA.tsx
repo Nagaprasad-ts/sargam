@@ -1,8 +1,9 @@
 import { motion } from 'motion/react';
+import { FileText, Ticket } from 'lucide-react';
 import Button from '@/components/ui/Button';
 
 const DETAILS = [
-    { icon: '◈', text: '21 & 22 November 2026' },
+    { icon: '◈', text: '30 & 31 October 2026' },
     { icon: '◈', text: 'NHCE, Bengaluru' },
     { icon: '◈', text: '₹20 Lakhs in Prizes' },
 ];
@@ -66,7 +67,7 @@ export default function RegisterCTA() {
                     {DETAILS.map(({ icon, text }) => (
                         <span key={text}
                             className="flex items-center gap-2 font-raleway text-sm font-semibold tracking-[0.1em] px-4 py-1.5 rounded-sm border border-[rgba(255,215,0,0.15)] text-[rgba(255,248,231,0.55)]">
-                            <span className="text-[10px] text-[rgba(255,215,0,0.45)]">{icon}</span>
+                            <span className="text-[10px] text-[rgba(255,215,0,0.7)]">{icon}</span>
                             {text}
                         </span>
                     ))}
@@ -81,11 +82,28 @@ export default function RegisterCTA() {
                     transition={{ duration: 0.6, ease: 'easeOut', delay: 0.32 }}
                 >
                     <Button href="/events" variant="gold" size="lg">
-                        Register Now →
+                        <span className="flex items-center gap-2">
+                            <Ticket size={16} strokeWidth={2} />
+                            Register Now
+                        </span>
                     </Button>
                     <Button href="/brochure" size="none" className="px-9 py-3.5 text-[11px] tracking-[0.25em]">
-                        View Brochure
+                        <span className="flex items-center gap-2">
+                            <FileText size={14} strokeWidth={2} />
+                            View Brochure
+                        </span>
                     </Button>
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.6, ease: 'easeOut', delay: 0.4 }}
+                >
+                    <a href="/registration/bulk" className="font-raleway text-sm font-semibold tracking-[0.05em] text-[rgba(255,248,231,0.45)] underline decoration-[rgba(255,215,0,0.3)] underline-offset-4 transition-colors hover:text-[rgba(255,215,0,0.8)]">
+                        Bringing a large college group? Register in bulk →
+                    </a>
                 </motion.div>
 
             </div>

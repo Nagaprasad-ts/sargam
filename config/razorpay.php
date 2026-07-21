@@ -1,7 +1,8 @@
 <?php
 
 return [
-    'key' => env('INITIAUM_RAZORPAY_KEY'),
-    'secret' => env('INITIAUM_RAZORPAY_SECRET'),
-    'webhook_secret' => env('INITIAUM_RAZORPAY_WEBHOOK_SECRET'),
+    'key' => env('RAZORPAY_KEY'),
+    'secret' => env('RAZORPAY_SECRET'),
+    'webhook_secret' => env('RAZORPAY_WEBHOOK_SECRET'),
+    'bulk_registration_fee' => env('BULK_REGISTRATION_FEE', 5000),
 ];

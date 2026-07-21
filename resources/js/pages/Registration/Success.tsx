@@ -1,10 +1,11 @@
 import { Head } from '@inertiajs/react';
 import React from 'react';
+import { Home, Ticket } from 'lucide-react';
 import Layout from '@/components/Layout';
 import Button from '@/components/ui/Button';
 
 interface Registration {
-    id: number;
+    display_id: string;
     registration_type: string;
     team_name: string | null;
     payment_status: string;
@@ -53,7 +54,7 @@ export default function Success({ registration }: SuccessProps) {
                         <div className="grid grid-cols-2 gap-y-6">
                             <div>
                                 <p className="font-cinzel text-[10px] lowercase tracking-widest mb-2 text-[#FFF8E7]/50">Registration ID</p>
-                                <p className="font-raleway font-bold text-[#FFF8E7] text-lg">#SRGM-{registration.id}</p>
+                                <p className="font-raleway font-bold text-[#FFF8E7] text-lg">#{registration.display_id}</p>
                             </div>
                             <div>
                                 <p className="font-cinzel text-[10px] lowercase tracking-widest mb-2 text-[#FFF8E7]/50">Type</p>
@@ -82,10 +83,16 @@ export default function Success({ registration }: SuccessProps) {
 
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                         <Button href="/" size="none" className="w-full sm:w-auto px-9 py-3.5">
-                            Back to Home
+                            <span className="flex items-center justify-center gap-2">
+                                <Home size={15} strokeWidth={2} />
+                                Back to Home
+                            </span>
                         </Button>
                         <Button href="/events" variant="cyan" size="none" className="w-full sm:w-auto px-9 py-3.5">
-                            Explore More Events
+                            <span className="flex items-center justify-center gap-2">
+                                <Ticket size={15} strokeWidth={2} />
+                                Explore More Events
+                            </span>
                         </Button>
                     </div>
 

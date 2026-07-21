@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
+import type { ReactNode } from 'react';
 
-export interface StatsStripItem { n: string; l: string; }
+export interface StatsStripItem { n: string; l: string; icon?: ReactNode; }
 
 interface StatsStripProps {
     stats: StatsStripItem[];
@@ -21,7 +22,7 @@ export default function StatsStrip({ stats, variant = 'grid', contained = false,
             {...(variant === 'grid' ? { whileInView: 'visible', viewport: { once: true } } : { animate: 'visible' })}
             variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
         >
-            {stats.map(({ n, l }, i) => (
+            {stats.map(({ n, l, icon }, i) => (
                 <motion.div
                     key={l}
                     className={variant === 'grid'
@@ -40,7 +41,10 @@ export default function StatsStrip({ stats, variant = 'grid', contained = false,
                     }}
                 >
                     <span className={`font-cinzel lowercase leading-none ${variant === 'grid' ? 'text-[clamp(2rem,5vw,3.5rem)]' : 'text-[clamp(1.8rem,4vw,3rem)]'} bg-[linear-gradient(135deg,#FF8C00,#FFD700)] bg-clip-text text-transparent [-webkit-background-clip:text] [-webkit-text-fill-color:transparent]`}>{n}</span>
-                    <span className="font-raleway text-[9px] uppercase text-center text-[rgba(255,215,0,0.4)] [letter-spacing:0.2em]">{l}</span>
+                    <span className="flex items-center gap-1.5 font-raleway text-[9px] uppercase text-center text-[rgba(255,215,0,0.65)] [letter-spacing:0.2em]">
+                        {icon && <span className="opacity-70 [&>svg]:h-3 [&>svg]:w-3">{icon}</span>}
+                        {l}
+                    </span>
                 </motion.div>
             ))}
         </motion.div>

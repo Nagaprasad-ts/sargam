@@ -2,21 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\RegistrationConfirmationMail;
+use App\Models\BulkRegistration;
 use App\Models\Registration;
+use App\Services\ConfirmationMailer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 use Razorpay\Api\Api;
 use Razorpay\Api\Errors\SignatureVerificationError;
 
 class PaymentController extends Controller
 {
     /**
-     * Handle Razorpay webhook.
-     * This is the source of truth for payment status — fires server-side from Razorpay.
+     * Handle the Razorpay webhook.
+     * This is the single source of truth for payment status and confirmation
+     * emails for all registration types (individual, group, bulk) — the frontend
+     * verify() endpoints only update payment status as a UX fallback and never send mail.
      */
-     public function webhook(Request $request)
+    public function webhook(Request $request)
     {
         Log::info('Webhook HIT');
 
@@ -24,15 +26,15 @@ class PaymentController extends Controller
         $signature = $request->header('X-Razorpay-Signature');
         $webhookSecret = config('razorpay.webhook_secret');
 
-        // 🚨 Handle missing signature (manual calls / invalid requests)
-        if (!$signature) {
+        if (! $signature) {
             Log::warning('Razorpay Webhook: Missing signature');
+
             return response()->json(['error' => 'Missing signature'], 400);
         }
 
-        // 🚨 Handle missing webhook secret
-        if (!$webhookSecret) {
+        if (! $webhookSecret) {
             Log::error('Razorpay Webhook: Missing webhook secret in config');
+
             return response()->json(['error' => 'Server misconfigured'], 500);
         }
 
@@ -44,74 +46,93 @@ class PaymentController extends Controller
                 $signature,
                 $webhookSecret
             );
-
         } catch (SignatureVerificationError $e) {
-            Log::error('Razorpay Signature Verification Failed: ' . $e->getMessage());
+            Log::error('Razorpay Signature Verification Failed: '.$e->getMessage());
+
             return response()->json(['error' => 'Invalid signature'], 400);
         } catch (\Exception $e) {
-            Log::error('Unexpected Webhook Error: ' . $e->getMessage());
+            Log::error('Unexpected Webhook Error: '.$e->getMessage());
+
             return response()->json(['error' => 'Server error'], 500);
         }
 
-        // ✅ Decode payload safely
         $data = json_decode($payload, true);
 
-        if (!$data) {
+        if (! $data) {
             Log::error('Invalid JSON payload');
+
             return response()->json(['error' => 'Invalid payload'], 400);
         }
 
-        // ✅ Process only required events
-        if (($data['event'] ?? null) === 'payment.captured') {
+        if (($data['event'] ?? null) !== 'payment.captured') {
+            Log::info('Webhook ignored — event was: '.($data['event'] ?? 'null'));
 
-            $payment = $data['payload']['payment']['entity'] ?? null;
+            return response()->json(['status' => 'ignored']);
+        }
 
-            if (!$payment) {
-                Log::warning('Payment entity missing in payload');
-                return response()->json(['status' => 'ignored']);
-            }
+        $payment = $data['payload']['payment']['entity'] ?? null;
 
-            $orderId = $payment['order_id'] ?? null;
-            $paymentId = $payment['id'] ?? null;
+        if (! $payment) {
+            Log::warning('Payment entity missing in payload');
 
-            if (!$orderId) {
-                Log::warning('Order ID missing in payment payload');
-                return response()->json(['status' => 'ignored']);
-            }
+            return response()->json(['status' => 'ignored']);
+        }
 
-            $registration = Registration::with(['event', 'participants'])
-                ->where('razorpay_order_id', $orderId)
-                ->first();
+        $orderId = $payment['order_id'] ?? null;
+        $paymentId = $payment['id'] ?? null;
 
-            if (!$registration) {
-                Log::warning("Registration not found for Order ID: {$orderId}");
-                return response()->json(['status' => 'ignored']);
-            }
+        if (! $orderId) {
+            Log::warning('Order ID missing in payment payload');
 
-            // ✅ Prevent duplicate processing
-            if ($registration->payment_status !== 'paid') {
+            return response()->json(['status' => 'ignored']);
+        }
 
+        $registration = Registration::with(['event', 'participants'])
+            ->where('razorpay_order_id', $orderId)
+            ->first();
+
+        if ($registration) {
+            $wasUnpaid = $registration->payment_status !== 'paid';
+
+            if ($wasUnpaid) {
                 $registration->update([
-                    'payment_id'     => $paymentId,
+                    'payment_id' => $paymentId,
                     'payment_status' => 'paid',
                 ]);
 
-                try {
-                    Mail::to($registration->contact_email)
-                        ->send(new RegistrationConfirmationMail($registration));
-
-                    Log::info("Email sent for Registration {$registration->id}");
-
-                } catch (\Exception $e) {
-                    Log::error("Mail failed for Registration {$registration->id}: " . $e->getMessage());
-                }
+                ConfirmationMailer::sendForRegistration($registration);
 
                 Log::info("Registration {$registration->id} marked as PAID");
             } else {
                 Log::info("Duplicate webhook ignored for Registration {$registration->id}");
             }
+
+            return response()->json(['status' => 'success']);
         }
 
-        return response()->json(['status' => 'success']);
+        $bulkRegistration = BulkRegistration::where('razorpay_order_id', $orderId)->first();
+
+        if ($bulkRegistration) {
+            $wasUnpaid = $bulkRegistration->payment_status !== 'paid';
+
+            if ($wasUnpaid) {
+                $bulkRegistration->update([
+                    'payment_id' => $paymentId,
+                    'payment_status' => 'paid',
+                ]);
+
+                ConfirmationMailer::sendForBulkRegistration($bulkRegistration);
+
+                Log::info("BulkRegistration {$bulkRegistration->id} marked as PAID");
+            } else {
+                Log::info("Duplicate webhook ignored for BulkRegistration {$bulkRegistration->id}");
+            }
+
+            return response()->json(['status' => 'success']);
+        }
+
+        Log::warning("No Registration or BulkRegistration found for Order ID: {$orderId}");
+
+        return response()->json(['status' => 'ignored']);
     }
 }

@@ -2,9 +2,10 @@
 
 namespace App\Filament\Resources\Participants\Schemas;
 
-use Filament\Infolists\Components\TextEntry;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema as FilamentSchema;
 
 class ParticipantForm
@@ -34,18 +35,19 @@ class ParticipantForm
                     ->label('Student ID / USN')
                     ->maxLength(255),
 
-                TextInput::make('uid')
-                    ->disabled()
-                    ->dehydrated()
+                TextInput::make('college_name')
+                    ->label('College Name')
                     ->maxLength(255),
+
+                Toggle::make('is_primary')
+                    ->label('Primary Contact'),
+
+                TextEntry::make('display_id')
+                    ->label('Participant ID'),
 
                 TextEntry::make('event_name')
                     ->label('Event')
                     ->state(fn ($record) => $record?->registration?->event?->name ?? '—'),
-
-                TextEntry::make('team_name')
-                    ->label('Team Name')
-                    ->state(fn ($record) => $record?->registration?->team_name ?? '—'),
             ]);
     }
 }

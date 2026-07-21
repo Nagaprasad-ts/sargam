@@ -8,7 +8,6 @@ use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema as FilamentSchema;
 
-
 class RegistrationForm
 {
     public static function configure(FilamentSchema $schema): FilamentSchema
@@ -46,7 +45,12 @@ class RegistrationForm
                                 TextInput::make('contact_email')
                                     ->email()
                                     ->required()
-                                    ->maxLength(255),
+                                    ->maxLength(255)
+                                    ->disabled(fn (string $operation) => $operation === 'edit')
+                                    ->dehydrated(fn (string $operation) => $operation !== 'edit')
+                                    ->helperText(fn (string $operation) => $operation === 'edit'
+                                        ? 'Edit via the participant record below to keep the confirmation email in sync.'
+                                        : null),
                                 TextInput::make('contact_phone')
                                     ->tel()
                                     ->required()

@@ -2,16 +2,14 @@
 
 namespace App\Filament\Resources\Events\Tables;
 
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
-use Filament\Tables\Table;
-
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
-
-use Filament\Actions\ActionGroup;
+use Filament\Tables\Table;
 
 class EventsTable
 {
@@ -24,10 +22,12 @@ class EventsTable
                     ->sortable(),
                 TextColumn::make('category.name')
                     ->label('Category')
-                    ->badge()
+                    ->weight('bold')
+                    ->color('warning')
                     ->sortable(),
                 TextColumn::make('type')
-                    ->badge()
+                    ->weight('bold')
+                    ->color('primary')
                     ->sortable(),
                 TextColumn::make('difficulty')
                     ->label('Stars')
@@ -59,7 +59,7 @@ class EventsTable
                     EditAction::make()
                         ->hiddenLabel(),
                 ])
-                ->buttonGroup(),
+                    ->buttonGroup(),
             ])
             ->toolbarActions([
                 // BulkActionGroup::make([

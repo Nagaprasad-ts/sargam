@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { ArrowRight, Ticket } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import type { Event } from '@/types/event';
 
@@ -9,7 +10,7 @@ const TYPE_LABEL: Record<string, string> = {
 };
 
 /* ── Single event card ─────────────────────────────────────── */
-function EventCard({ event }: { event: Event }) {
+function EventCard({ event, hideOnMobile = false }: { event: Event; hideOnMobile?: boolean }) {
     const hasBanner = !!event.banner_image_events_page;
     return (
         <motion.div
@@ -18,7 +19,7 @@ function EventCard({ event }: { event: Event }) {
                 visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
             }}
             whileHover={{ y: -6, transition: { duration: 0.22 } }}
-            className="group relative flex flex-col overflow-hidden rounded-sm cursor-pointer border-[1px] border-[rgba(255,215,0,0.1)] bg-[rgba(8,6,15,0.7)] backdrop-blur-[12px]"
+            className={`group relative flex-col overflow-hidden rounded-sm cursor-pointer border-[1px] border-[rgba(255,215,0,0.1)] bg-[rgba(8,6,15,0.7)] backdrop-blur-[12px] ${hideOnMobile ? 'hidden sm:flex' : 'flex'}`}
         >
             {/* Banner / placeholder */}
             <div className="relative overflow-hidden aspect-[16/9]">
@@ -30,7 +31,7 @@ function EventCard({ event }: { event: Event }) {
                     />
                 ) : (
                     <div className="w-full h-full flex items-center justify-center bg-[linear-gradient(135deg,rgba(120,40,0,0.5)_0%,rgba(8,6,15,0.9)_60%,rgba(60,10,40,0.4)_100%)]">
-                        <span className="font-cinzel lowercase text-4xl tracking-widest text-[rgba(255,215,0,0.15)]">
+                        <span className="font-cinzel lowercase text-4xl tracking-widest text-[rgba(255,215,0,0.4)]">
                             {event.name.slice(0, 2)}
                         </span>
                     </div>
@@ -77,7 +78,9 @@ function EventCard({ event }: { event: Event }) {
                     whileHover={{ height: 'auto', opacity: 1 }}
                 >
                     <Button href={`/events/${event.slug}`} size="sm" display="block" className="mt-1">
-                        View & Register
+                        <span className="flex items-center justify-center gap-1.5">
+                            View & Register <ArrowRight size={13} strokeWidth={2} />
+                        </span>
                     </Button>
                 </motion.div>
             </div>
@@ -133,7 +136,10 @@ export default function EventsShowcase({ events }: { events: Event[] }) {
                         transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 }}
                     >
                         <Button href="/events" size="none" className="px-6 py-2.5 text-[10px] tracking-[0.2em]">
-                            All Events →
+                            <span className="flex items-center gap-1.5">
+                                <Ticket size={13} strokeWidth={2} />
+                                All Events
+                            </span>
                         </Button>
                     </motion.div>
                 </div>
@@ -149,8 +155,8 @@ export default function EventsShowcase({ events }: { events: Event[] }) {
                         visible: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
                     }}
                 >
-                    {displayed.map((event) => (
-                        <EventCard key={event.id} event={event} />
+                    {displayed.map((event, index) => (
+                        <EventCard key={event.id} event={event} hideOnMobile={index >= 3} />
                     ))}
                 </motion.div>
 
@@ -164,7 +170,10 @@ export default function EventsShowcase({ events }: { events: Event[] }) {
                 >
                     <div className="flex-1 h-px bg-[linear-gradient(to_right,transparent,rgba(255,215,0,0.15))]" />
                     <Button href="/events" variant="gold" size="none" className="px-8 py-[11px] text-[10px] tracking-[0.22em]">
-                        View All {events.length} Events →
+                        <span className="flex items-center gap-1.5">
+                            <Ticket size={13} strokeWidth={2} />
+                            View All {events.length} Events
+                        </span>
                     </Button>
                     <div className="flex-1 h-px bg-[linear-gradient(to_left,transparent,rgba(255,215,0,0.15))]" />
                 </motion.div>

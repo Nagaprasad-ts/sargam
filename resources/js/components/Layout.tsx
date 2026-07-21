@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Home, Info, Calendar, Mail, FileText, Star, Menu, X, ChevronRight, Instagram, Facebook, Youtube, Linkedin, Twitter } from 'lucide-react';
+import { Home, Info, Calendar, Mail, FileText, Star, Menu, X, ChevronRight, Instagram, Facebook, Youtube, Linkedin, Twitter, Ticket } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import type { CSSProperties } from 'react';
 import React from 'react';
@@ -198,7 +198,10 @@ function NavBar() {
                             className="hidden md:block"
                         >
                             <Button href="/events" size="none" className="px-[18px] py-[7px] text-[11px]">
-                                Register Now →
+                                <span className="flex items-center gap-1.5">
+                                    <Ticket size={13} strokeWidth={2} />
+                                    Register Now
+                                </span>
                             </Button>
                         </motion.div>
 
@@ -348,10 +351,13 @@ function NavBar() {
                                     display="block"
                                     className="px-[20px] py-[13px] text-[12px] tracking-[3px]"
                                 >
-                                    Register Now →
+                                    <span className="flex items-center justify-center gap-2">
+                                        <Ticket size={14} strokeWidth={2} />
+                                        Register Now
+                                    </span>
                                 </Button>
                                 <p className="font-cinzel text-[9px] lowercase tracking-[3px] text-center text-[#FFF8E7]/80 mt-4">
-                                    21 & 22 November 2026 · NHCE
+                                    30 & 31 October 2026 · NHCE
                                 </p>
                             </motion.div>
                         </motion.aside>
@@ -449,7 +455,7 @@ export default function Layout({ children }: LayoutProps) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={label}
-                                className="flex items-center justify-center w-9 h-9 rounded-full border border-[rgba(255,215,0,0.15)] text-[rgba(255,215,0,0.4)] bg-[rgba(255,215,0,0.03)]"
+                                className="flex items-center justify-center w-9 h-9 rounded-full border border-[rgba(255,215,0,0.15)] text-[rgba(255,215,0,0.65)] bg-[rgba(255,215,0,0.03)]"
                                 whileHover={{
                                     borderColor: 'rgba(255,215,0,0.55)',
                                     color: '#FFD700',
@@ -466,10 +472,10 @@ export default function Layout({ children }: LayoutProps) {
 
                     {/* Copyright */}
                     <motion.p
-                        className="font-raleway text-[10px] tracking-[2px] mt-5 text-[rgba(255,248,231,0.45)]"
+                        className="font-raleway text-[10px] tracking-[2px] mt-5 text-[rgba(255,248,231,0.7)]"
                         variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.5 } } }}
                     >
-                        © 2026 Sargam · New Horizon College of Engineering · All rights reserved
+                        © New Horizon Educational Institution
                     </motion.p>
                 </motion.div>
             </motion.footer>

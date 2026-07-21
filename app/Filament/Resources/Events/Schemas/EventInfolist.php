@@ -2,9 +2,9 @@
 
 namespace App\Filament\Resources\Events\Schemas;
 
+use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Components\IconEntry;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema as FilamentSchema;
@@ -34,11 +34,13 @@ class EventInfolist
                             ->schema([
                                 TextEntry::make('category.name')
                                     ->label('Category')
-                                    ->badge(),
+                                    ->weight('bold')
+                                    ->color('warning'),
                                 TextEntry::make('type')
                                     ->label('Type')
                                     ->formatStateUsing(fn ($state) => ucfirst($state))
-                                    ->badge(),
+                                    ->weight('bold')
+                                    ->color('primary'),
                                 TextEntry::make('venue')
                                     ->label('Venue'),
                             ]),
@@ -71,17 +73,17 @@ class EventInfolist
                                     ->formatStateUsing(fn ($state) => str_repeat('⭐', $state)),
                                 TextEntry::make('price')
                                     ->label('Registration Fee')
-                                    ->formatStateUsing(fn ($state) => '₹' . number_format($state, 0)),
+                                    ->formatStateUsing(fn ($state) => '₹'.number_format($state, 0)),
                                 TextEntry::make('first_price')
                                     ->label('1st Prize')
-                                    ->formatStateUsing(fn ($state) => '₹' . number_format($state, 0)),
+                                    ->formatStateUsing(fn ($state) => '₹'.number_format($state, 0)),
                                 TextEntry::make('second_price')
                                     ->label('2nd Prize')
-                                    ->formatStateUsing(fn ($state) => $state ? '₹' . number_format($state, 0) : '—')
+                                    ->formatStateUsing(fn ($state) => $state ? '₹'.number_format($state, 0) : '—')
                                     ->placeholder('—'),
                                 TextEntry::make('third_price')
                                     ->label('3rd Prize')
-                                    ->formatStateUsing(fn ($state) => $state ? '₹' . number_format($state, 0) : '—')
+                                    ->formatStateUsing(fn ($state) => $state ? '₹'.number_format($state, 0) : '—')
                                     ->placeholder('—'),
                                 TextEntry::make('min')
                                     ->label('Min per Team')

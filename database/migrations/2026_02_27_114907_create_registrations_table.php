@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('registrations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('event_id')->constrained()->cascadeOnDelete();
+            $table->string('display_id')->unique();
+            $table->foreignId('event_id')->constrained()->restrictOnDelete();
             $table->string('registration_type'); // individual | group
             $table->string('team_name')->nullable();
             $table->string('college_name');
@@ -22,6 +23,8 @@ return new class extends Migration
             $table->decimal('total_amount', 10, 2);
             $table->string('payment_id')->nullable();
             $table->string('payment_status')->default('pending'); // pending | paid | failed
+            $table->string('razorpay_order_id')->nullable()->unique();
+            $table->boolean('email_resend_pending')->default(false);
             $table->timestamps();
         });
     }

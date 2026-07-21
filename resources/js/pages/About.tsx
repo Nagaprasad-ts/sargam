@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import { CalendarDays, GraduationCap, Ticket, Trophy } from 'lucide-react';
 import { motion, useMotionValue, useTransform, useScroll, useMotionValueEvent, animate } from 'motion/react';
 import { useRef, useState, useEffect } from 'react';
 import Layout from '@/components/Layout';
@@ -39,10 +40,10 @@ const TIMELINE = [
 ];
 
 const STATS = [
-    { n: '11',   l: 'Editions'        },
-    { n: '159+', l: 'Colleges'        },
-    { n: '50+',  l: 'Events'          },
-    { n: '₹20L', l: 'Prize Pool 2026' },
+    { n: '11',   l: 'Editions',         icon: <CalendarDays strokeWidth={2} /> },
+    { n: '159+', l: 'Colleges',         icon: <GraduationCap strokeWidth={2} /> },
+    { n: '50+',  l: 'Events',           icon: <Ticket strokeWidth={2} /> },
+    { n: '₹20L', l: 'Prize Pool 2026',  icon: <Trophy strokeWidth={2} /> },
 ];
 
 function TimelineDot({ color, i, dotIndex }: { color: string; i: number; dotIndex: ReturnType<typeof useMotionValue<number>> }) {
@@ -96,7 +97,7 @@ function HorizontalTimeline() {
 
                 {/* section label — top-left */}
                 <div className="absolute top-10 left-8 md:left-20 z-10 flex items-center gap-4">
-                    <span className="font-raleway text-xs uppercase text-[rgba(255,215,0,0.45)] [letter-spacing:0.3em]">
+                    <span className="font-raleway text-xs uppercase text-[rgba(255,215,0,0.7)] [letter-spacing:0.3em]">
                         Through the Years
                     </span>
                     <div className="w-16 h-px bg-[rgba(255,215,0,0.2)]" />
@@ -296,14 +297,17 @@ export default function About() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.7, delay: 0.7 }}
                     >
-                        <p className="font-raleway text-base leading-relaxed max-w-lg text-[rgba(255,248,231,0.45)]">
+                        <p className="font-raleway text-base leading-relaxed max-w-lg text-[rgba(255,248,231,0.7)]">
                             Sargam is a national-level intercollegiate cultural fest that has, since 2014,
                             brought together hundreds of colleges, thousands of students, and one relentless
                             belief — that art is a force of nature.
                         </p>
 
                         <Button href="/events" variant="gold" className="shrink-0 self-start">
-                            View Events →
+                            <span className="flex items-center gap-2">
+                                <Ticket size={15} strokeWidth={2} />
+                                View Events
+                            </span>
                         </Button>
                     </motion.div>
                 </div>
@@ -336,7 +340,7 @@ export default function About() {
 
                     {/* Body paragraphs */}
                     <motion.div
-                        className="grid grid-cols-1 md:grid-cols-2 gap-10 font-raleway text-base leading-relaxed text-[rgba(255,248,231,0.45)]"
+                        className="grid grid-cols-1 md:grid-cols-2 gap-10 font-raleway text-base leading-relaxed text-[rgba(255,248,231,0.7)]"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.3 }}

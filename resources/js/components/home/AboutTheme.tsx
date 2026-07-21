@@ -1,7 +1,8 @@
 import { motion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import Button from '@/components/ui/Button';
 
-const TICKER_ITEMS = ['SARGAM 2026', 'MAHADEVI EDITION', 'NHCE BENGALURU', '21 & 22 NOVEMBER 2026', '₹20 LAKHS PRIZE', 'NATIONAL LEVEL'];
+const TICKER_ITEMS = ['SARGAM 2026', 'MAHADEVI EDITION', 'NHCE BENGALURU', '30 & 31 OCTOBER 2026', '₹20 LAKHS PRIZE', 'NATIONAL LEVEL'];
 
 const PILLARS = [
     { num: '01', title: 'Heritage',   body: 'Rooted in classical Indian art, music, and dance — a deep reverence for what came before.' },
@@ -24,8 +25,8 @@ export default function AboutTheme() {
                         <div key={ri} className="flex gap-12 items-center">
                             {TICKER_ITEMS.map((t) => (
                                 <span key={t} className="flex items-center gap-12">
-                                    <span className="font-cinzel text-[9px] tracking-[4px] lowercase text-[rgba(255,215,0,0.45)]">{t}</span>
-                                    <span className="text-[8px] text-[rgba(255,215,0,0.25)]">✦</span>
+                                    <span className="font-cinzel text-[9px] tracking-[4px] lowercase text-[rgba(255,215,0,0.7)]">{t}</span>
+                                    <span className="text-[8px] text-[rgba(255,215,0,0.5)]">✦</span>
                                 </span>
                             ))}
                         </div>
@@ -117,7 +118,9 @@ export default function AboutTheme() {
                             transition={{ duration: 0.6, ease: 'easeOut', delay: 0.5 }}
                         >
                             <Button href="/about" variant="gold" size="none" className="px-[28px] py-[10px] text-[10px] tracking-[0.22em]">
-                                Know More
+                                <span className="flex items-center gap-1.5">
+                                    Know More <ArrowRight size={13} strokeWidth={2} />
+                                </span>
                             </Button>
                         </motion.div>
                     </div>
@@ -152,7 +155,7 @@ export default function AboutTheme() {
                                     <h3 className="font-cinzel lowercase text-xl tracking-widest leading-none text-[#FFF8E7]">
                                         {title}
                                     </h3>
-                                    <p className="font-raleway text-sm leading-relaxed tracking-[0.02em] text-[rgba(255,248,231,0.4)]">
+                                    <p className="font-raleway text-sm leading-relaxed tracking-[0.02em] text-[rgba(255,248,231,0.65)]">
                                         {body}
                                     </p>
                                 </div>

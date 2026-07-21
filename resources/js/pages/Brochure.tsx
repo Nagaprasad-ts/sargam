@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { motion } from 'motion/react';
+import { Building2, Calendar, Download, ExternalLink, MapPin, Ticket, Trophy } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import Layout from '@/components/Layout';
 import StatsStrip from '@/components/StatsStrip';
@@ -20,7 +21,7 @@ function typeLabel(event: Event): string {
     if (event.type === 'individual') return 'Solo';
     if (event.type === 'duo') return 'Duo';
     if (event.type === 'group') {
-        if (event.min && event.max) return `Group · ${event.min}–${event.max}`;
+        if (event.min && event.max) return `Group · ${event.min}-${event.max}`;
         if (event.min) return `Group · min ${event.min}`;
         return 'Group';
     }
@@ -81,7 +82,7 @@ export default function Brochure({ events, categories }: BrochureProps) {
                             Event{' '}
                             <span className={`${GRADIENT_TEXT} drop-shadow-[0_0_30px_rgba(255,140,0,0.35)]`}>Brochure</span>
                         </h1>
-                        <p className="font-raleway text-base leading-relaxed max-w-md text-[rgba(255,248,231,0.4)]">
+                        <p className="font-raleway text-base leading-relaxed max-w-md text-[rgba(255,248,231,0.65)]">
                             Complete guide to all events, prizes, and details for the Mahadevi Edition of Sargam 2026.
                         </p>
                     </motion.div>
@@ -94,10 +95,16 @@ export default function Brochure({ events, categories }: BrochureProps) {
                         transition={{ duration: 0.7, delay: 0.3 }}
                     >
                         <Button href="/brochure/download" external variant="gold" className="justify-center">
-                            ↓ Download PDF
+                            <span className="flex items-center gap-2">
+                                <Download size={14} strokeWidth={2} />
+                                Download PDF
+                            </span>
                         </Button>
                         <Button href="/brochure/view" external newTab className="justify-center">
-                            View Online
+                            <span className="flex items-center gap-2">
+                                View Online
+                                <ExternalLink size={14} strokeWidth={2} />
+                            </span>
                         </Button>
                     </motion.div>
                 </div>
@@ -112,9 +119,9 @@ export default function Brochure({ events, categories }: BrochureProps) {
                 contained
                 hairlines={false}
                 stats={[
-                    { n: '₹20L+',                        l: 'Total Prize Pool' },
-                    { n: String(events.length),           l: 'Total Events'     },
-                    { n: String(eventsByCategory.length),  l: 'Clubs'           },
+                    { n: '₹20L+',                        l: 'Total Prize Pool', icon: <Trophy strokeWidth={2} /> },
+                    { n: String(events.length),           l: 'Total Events',     icon: <Ticket strokeWidth={2} /> },
+                    { n: String(eventsByCategory.length),  l: 'Clubs',           icon: <Building2 strokeWidth={2} /> },
                 ]}
             />
 
@@ -140,7 +147,7 @@ export default function Brochure({ events, categories }: BrochureProps) {
                                     {category.name}
                                 </h2>
                                 <div className="flex-1 h-px bg-[linear-gradient(to_right,color-mix(in_srgb,var(--accent)_30%,transparent),transparent)]" />
-                                <span className="font-raleway text-[9px] uppercase tracking-[0.2em] text-[rgba(255,215,0,0.3)]">
+                                <span className="font-raleway text-xs uppercase tracking-[0.2em] text-[rgba(255,215,0,0.55)]">
                                     {catEvents.length} event{catEvents.length !== 1 ? 's' : ''}
                                 </span>
                             </div>
@@ -164,28 +171,20 @@ export default function Brochure({ events, categories }: BrochureProps) {
                                             >
                                                 {ev.name}
                                             </Link>
-                                            <div className="flex items-center gap-3 flex-wrap">
-                                                <span className="font-raleway text-[10px] text-[rgba(255,248,231,0.35)]">
-                                                    {typeLabel(ev)}
-                                                </span>
-                                                <span className="text-[8px] text-[rgba(255,215,0,0.2)]">✦</span>
-                                                <span className="font-raleway text-[10px] text-[rgba(255,248,231,0.35)]">
-                                                    Entry: <span className="text-[rgba(255,248,231,0.6)]">{formatPrice(ev.price)}</span>
-                                                </span>
-                                            </div>
+                                            <span className="font-raleway text-sm text-[rgba(255,248,231,0.7)]">
+                                                {typeLabel(ev)}
+                                            </span>
                                         </div>
 
-                                        {/* Prize */}
-                                        {parseFloat(ev.first_price) > 0 && (
-                                            <div className="flex flex-col items-end shrink-0">
-                                                <span className="font-cinzel lowercase leading-none text-[clamp(1.4rem,3vw,2rem)] text-[#FFD700] drop-shadow-[0_0_10px_rgba(255,215,0,0.4)]">
-                                                    ₹{parseFloat(ev.first_price).toLocaleString('en-IN')}
-                                                </span>
-                                                <span className="font-raleway text-[8px] uppercase tracking-[0.15em] text-[rgba(255,215,0,0.35)]">
-                                                    1st Prize
-                                                </span>
-                                            </div>
-                                        )}
+                                        {/* Entry fee */}
+                                        <div className="flex flex-col items-end shrink-0">
+                                            <span className="font-cinzel lowercase leading-none text-[clamp(1.4rem,3vw,2rem)] text-[#FFD700] drop-shadow-[0_0_10px_rgba(255,215,0,0.4)]">
+                                                {formatPrice(ev.price)}
+                                            </span>
+                                            <span className="font-raleway text-[10px] uppercase tracking-[0.15em] text-[rgba(255,215,0,0.6)]">
+                                                Reg. Fee
+                                            </span>
+                                        </div>
                                     </motion.div>
                                 ))}
                             </div>
@@ -200,27 +199,39 @@ export default function Brochure({ events, categories }: BrochureProps) {
                     <div className="h-px mb-12 bg-[linear-gradient(to_right,transparent,rgba(255,215,0,0.2),rgba(255,140,0,0.3),rgba(255,215,0,0.2),transparent)]" />
 
                     <motion.div
-                        className="flex flex-col md:flex-row items-center justify-between gap-8 px-8 py-8 rounded-sm bg-[linear-gradient(135deg,rgba(255,140,0,0.06),rgba(255,215,0,0.03))] border border-[rgba(255,215,0,0.1)]"
+                        className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5 md:gap-8 px-5 py-5 md:px-8 md:py-8 rounded-sm bg-[linear-gradient(135deg,rgba(255,140,0,0.06),rgba(255,215,0,0.03))] border border-[rgba(255,215,0,0.1)]"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
-                        <div className="flex flex-col gap-1 text-center md:text-left">
-                            <span className="font-raleway text-[9px] uppercase tracking-[0.25em] text-[rgba(255,215,0,0.4)]">Venue</span>
-                            <span className="font-cinzel lowercase text-2xl leading-none text-[#FFF8E7]">
-                                New Horizon Knowledge Park
+                        <div className="flex items-start gap-3 md:gap-4 text-left">
+                            <span className="mt-0.5 md:mt-1 shrink-0 text-[#FFD700]">
+                                <MapPin size={17} className="md:size-5" strokeWidth={1.8} />
                             </span>
-                            <span className="font-raleway text-sm text-[rgba(255,248,231,0.4)]">
-                                Outer Ring Road, Near Bellandur, Bengaluru — 560103
-                            </span>
+                            <div className="flex flex-col gap-1">
+                                <span className="font-raleway text-[9px] uppercase tracking-[0.25em] text-[rgba(255,215,0,0.65)]">Venue</span>
+                                <span className="font-cinzel lowercase text-xl md:text-2xl leading-snug md:leading-none text-[#FFF8E7]">
+                                    New Horizon Knowledge Park
+                                </span>
+                                <span className="font-raleway text-[13px] md:text-sm leading-relaxed text-[rgba(255,248,231,0.65)]">
+                                    Outer Ring Road, Near Bellandur, Bengaluru — 560103
+                                </span>
+                            </div>
                         </div>
 
-                        <div className="flex flex-col gap-1 text-center md:text-right">
-                            <span className="font-raleway text-[9px] uppercase tracking-[0.25em] text-[rgba(255,215,0,0.4)]">Date</span>
-                            <span className="font-cinzel lowercase text-2xl leading-none text-[#FFD700]">
-                                21 & 22 November 2026
+                        <div className="h-px w-full bg-[rgba(255,215,0,0.1)] md:hidden" />
+
+                        <div className="flex items-start gap-3 md:gap-4 text-left">
+                            <span className="mt-0.5 md:mt-1 shrink-0 text-[#FFD700]">
+                                <Calendar size={17} className="md:size-5" strokeWidth={1.8} />
                             </span>
+                            <div className="flex flex-col gap-1">
+                                <span className="font-raleway text-[9px] uppercase tracking-[0.25em] text-[rgba(255,215,0,0.65)]">Date</span>
+                                <span className="font-cinzel lowercase text-xl md:text-2xl leading-snug md:leading-none text-[#FFD700]">
+                                    30 & 31 October 2026
+                                </span>
+                            </div>
                         </div>
                     </motion.div>
                 </div>

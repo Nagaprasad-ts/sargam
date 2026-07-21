@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Head, useForm, Link, router } from '@inertiajs/react';
 import axios from 'axios';
+import { CreditCard, Loader2 } from 'lucide-react';
 import React, { useEffect } from 'react';
 import Layout from '@/components/Layout';
 import Button from '@/components/ui/Button';
@@ -39,7 +40,7 @@ export default function Individual({ event }: IndividualProps) {
             if (response.data.mock_payment) {
                 if (response.data.debug_error) alert(`Razorpay Error: ${response.data.debug_error}\n\nFalling back to mock payment for development.`);
                 else alert('Mock payment successful for development.');
-                router.visit(`/registration/success/${response.data.registration_id}`);
+                router.visit(response.data.redirect_url);
                 return;
             }
             const options = {
@@ -51,13 +52,13 @@ export default function Individual({ event }: IndividualProps) {
                 order_id: response.data.razorpay_order_id,
                 handler: async function (paymentResponse: any) {
                     try {
-                        await axios.post('/registration/verify', {
+                        const verifyResponse = await axios.post('/registration/verify', {
                             razorpay_order_id:   response.data.razorpay_order_id,
                             razorpay_payment_id: paymentResponse.razorpay_payment_id,
                             razorpay_signature:  paymentResponse.razorpay_signature,
                             registration_id:     response.data.registration_id,
                         });
-                        router.visit(`/registration/success/${response.data.registration_id}`);
+                        router.visit(verifyResponse.data.redirect_url);
                     } catch (err) {
                         alert('Payment verification failed. Please contact support with your payment ID: ' + paymentResponse.razorpay_payment_id);
                     }
@@ -74,7 +75,7 @@ export default function Individual({ event }: IndividualProps) {
             } else if (error.response && error.response.data.error) {
                 alert(error.response.data.error);
                 if (error.response.data.registration_id && error.response.data.mock_payment)
-                    router.visit(`/registration/success/${error.response.data.registration_id}`);
+                    router.visit(error.response.data.redirect_url);
             } else {
                 console.error('Registration failed:', error);
                 alert('Registration failed. Please try again.');
@@ -86,7 +87,7 @@ export default function Individual({ event }: IndividualProps) {
         <Layout>
             <Head title={`Individual Registration for ${event.name}`} />
 
-            <section className="min-h-screen px-5 py-14">
+            <section className="min-h-screen px-3 sm:px-5 py-14">
                 <div className="mx-auto max-w-2xl">
 
                     <Link href={`/events/${event.slug}`} className="font-cinzel mb-8 inline-flex items-center gap-2 text-[9px] lowercase tracking-widest text-[#FFF8E7]/35 transition-colors hover:text-[#FFF8E7]/70">
@@ -97,10 +98,7 @@ export default function Individual({ event }: IndividualProps) {
                     </Link>
 
                     <div className="mb-10 text-center">
-                        <span className="font-cinzel mb-4 inline-block rounded px-4 py-2 text-[9px] lowercase tracking-widest bg-[rgba(255,140,0,0.1)] border border-[rgba(255,140,0,0.3)] text-[#FF8C00]">
-                            Individual Registration
-                        </span>
-                        <h1 className="font-cinzel mt-3 leading-none tracking-widest text-[#FFF8E7] text-[clamp(32px,7vw,56px)]">
+                        <h1 className="font-cinzel leading-none tracking-widest text-[#FFF8E7] text-[clamp(32px,7vw,56px)]">
                             {event.name}
                         </h1>
                         {event.type === 'both' && (
@@ -113,7 +111,7 @@ export default function Individual({ event }: IndividualProps) {
                         )}
                     </div>
 
-                    <div className="neon-card rounded-2xl p-8 md:p-10 border-[rgba(255,140,0,0.25)]">
+                    <div className="neon-card rounded-2xl p-5 sm:p-8 md:p-10 border-[rgba(255,140,0,0.25)]">
                         <div className="mb-8 h-px w-full bg-[linear-gradient(to_right,#FF8C00,transparent)]" />
 
                         <form onSubmit={submit} className="space-y-6">
@@ -159,7 +157,10 @@ export default function Individual({ event }: IndividualProps) {
                                 </div>
                                 <Button type="submit" disabled={processing} size="none"
                                     className={`w-full md:w-auto px-9 py-3.5 text-[13px] ${processing ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}>
-                                    {processing ? 'PROCESSING...' : 'PROCEED TO PAY →'}
+                                    <span className="flex items-center justify-center gap-2">
+                                        {processing ? <Loader2 size={15} strokeWidth={2} className="animate-spin" /> : <CreditCard size={15} strokeWidth={2} />}
+                                        {processing ? 'PROCESSING...' : 'PROCEED TO PAY'}
+                                    </span>
                                 </Button>
                             </div>
                         </form>
