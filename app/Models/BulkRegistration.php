@@ -29,7 +29,7 @@ class BulkRegistration extends Model
 
     public function bulkParticipants(): HasMany
     {
-        return $this->hasMany(BulkParticipant::class);
+        return $this->hasMany(BulkParticipant::class, 'bulk_registration_id', 'display_id');
     }
 
     protected function casts(): array

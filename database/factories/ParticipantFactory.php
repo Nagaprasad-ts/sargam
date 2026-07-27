@@ -19,7 +19,7 @@ class ParticipantFactory extends Factory
     public function definition(): array
     {
         return [
-            'registration_id' => Registration::factory(),
+            'registration_id' => fn () => Registration::factory()->create()->display_id,
             'name' => $this->faker->name(),
             'email' => $this->faker->safeEmail(),
             'phone' => $this->faker->phoneNumber(),

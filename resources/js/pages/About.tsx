@@ -314,6 +314,104 @@ export default function About() {
 
             </section>
 
+            {/* ── Mega Event ───────────────────────────────────── */}
+            <section className="relative overflow-hidden py-24 md:py-32 px-6 md:px-20">
+
+                <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_60%_at_50%_40%,rgba(255,140,0,0.12)_0%,transparent_65%)]" />
+
+                <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center gap-6">
+
+                    <motion.div
+                        className="flex items-center gap-3"
+                        initial={{ opacity: 0, y: -12 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.4 }}
+                        transition={{ duration: 0.6, ease: 'easeOut' }}
+                    >
+                        <div className="w-6 h-px bg-[rgba(255,215,0,0.55)]" />
+                        <span className="font-cinzel text-[8px] lowercase tracking-[5px] text-gold/55">
+                            Mega Event
+                        </span>
+                        <div className="w-6 h-px bg-[rgba(255,215,0,0.55)]" />
+                    </motion.div>
+
+                    <motion.h2
+                        className="font-cinzel lowercase leading-none text-[clamp(2.5rem,6vw,4.5rem)] bg-[linear-gradient(135deg,#FF8C00,#FFD700,#FF8C00)] bg-clip-text text-transparent [-webkit-background-clip:text] [-webkit-text-fill-color:transparent]"
+                        initial={{ opacity: 0, y: 24 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.4 }}
+                        transition={{ duration: 0.7, ease: 'easeOut', delay: 0.1 }}
+                    >
+                        "Shakti"
+                    </motion.h2>
+
+                    <motion.p
+                        className="font-raleway text-sm tracking-[0.15em] uppercase text-[rgba(255,248,231,0.55)]"
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.4 }}
+                        transition={{ duration: 0.6, ease: 'easeOut', delay: 0.2 }}
+                    >
+                        The Power of the Divine Feminine
+                    </motion.p>
+
+                    <motion.p
+                        className="font-raleway text-lg leading-relaxed tracking-[0.02em] max-w-3xl text-[rgba(255,248,231,0.6)]"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.4 }}
+                        transition={{ duration: 0.7, ease: 'easeOut', delay: 0.3 }}
+                    >
+                        As part of SARGAM 2026, themed "Mahadevi", we proudly present the Mega Event
+                        "SHAKTI" – a spectacular Dance Cum Drama Performance that celebrates the eternal
+                        power, courage, wisdom, and compassion of the Divine Feminine. Inspired by the
+                        various manifestations of Mahadevi, this grand production portrays the journey
+                        of Shakti as the supreme force that creates, nurtures, protects, and transforms
+                        the universe. Mahadevi is revered as the embodiment of strength, knowledge,
+                        prosperity, and righteousness, expressed through forms such as Durga, Lakshmi,
+                        Saraswati, Kali, and Parvati. "SHAKTI" brings alive timeless stories of triumph
+                        over evil, resilience in adversity, and the awakening of inner strength. Through
+                        powerful choreography, dramatic storytelling, vibrant costumes, music, and
+                        visual effects, participants will depict the many facets of feminine energy —
+                        from the fierce warrior who destroys darkness to the nurturing mother who
+                        inspires hope and harmony. The performance symbolizes the victory of good over
+                        evil and the limitless potential that resides within every individual. This
+                        Mega Event is not merely a performance; it is a tribute to the spirit of
+                        womanhood and the universal energy that drives creation and transformation.
+                        "SHAKTI" invites audiences to witness a mesmerizing celebration of empowerment,
+                        unity, devotion, and cultural heritage, making it a fitting centerepiece for
+                        SARGAM 2026 – Mahadevi.
+                    </motion.p>
+
+                    <motion.div
+                        className="w-full max-w-2xl mt-4 rounded-sm p-6 flex flex-col gap-4 text-left bg-[rgba(255,248,231,0.02)] border border-gold/10"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.4 }}
+                        transition={{ duration: 0.6, ease: 'easeOut', delay: 0.4 }}
+                    >
+                        <span className="font-raleway text-[10px] uppercase font-semibold text-gold/75 tracking-[0.22em]">
+                            Note
+                        </span>
+                        <p className="font-raleway text-sm text-[rgba(255,248,231,0.75)]">
+                            The event will be hosted in two categories:
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="flex flex-col gap-1 border-t border-gold/10 pt-3">
+                                <span className="font-cinzel lowercase text-lg text-gold">Category 1</span>
+                                <span className="font-raleway text-sm text-[rgba(255,248,231,0.65)]">New Horizon Colleges</span>
+                                <span className="font-raleway text-sm text-[rgba(255,248,231,0.9)]">1st Place – ₹1,00,000</span>
+                            </div>
+                            <div className="flex flex-col gap-1 border-t border-gold/10 pt-3">
+                                <span className="font-cinzel lowercase text-lg text-gold">Category 2</span>
+                                <span className="font-raleway text-sm text-[rgba(255,248,231,0.65)]">All Other Colleges</span>
+                                <span className="font-raleway text-sm text-[rgba(255,248,231,0.9)]">1st Place – ₹1,00,000 &middot; 2nd Place – ₹50,000</span>
+                            </div>
+                        </div>
+                    </motion.div>
+                </div>
+            </section>
+
             {/* ── Stats strip ──────────────────────────────────── */}
             <StatsStrip stats={STATS} variant="grid" />
 

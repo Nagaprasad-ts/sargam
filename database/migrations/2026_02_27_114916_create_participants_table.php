@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('display_id')->unique();
             $table->string('uid')->nullable()->unique();
-            $table->foreignId('registration_id')->constrained()->restrictOnDelete();
+            $table->string('registration_id');
+            $table->foreign('registration_id')->references('display_id')->on('registrations')->restrictOnDelete();
             $table->string('name');
             $table->string('email')->nullable();
             $table->string('phone')->nullable();

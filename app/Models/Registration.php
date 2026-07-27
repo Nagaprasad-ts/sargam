@@ -44,7 +44,7 @@ class Registration extends Model
      */
     public function participants(): HasMany
     {
-        return $this->hasMany(Participant::class);
+        return $this->hasMany(Participant::class, 'registration_id', 'display_id');
     }
 
     /**

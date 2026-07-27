@@ -42,6 +42,6 @@ class Participant extends Model
      */
     public function registration(): BelongsTo
     {
-        return $this->belongsTo(Registration::class);
+        return $this->belongsTo(Registration::class, 'registration_id', 'display_id');
     }
 }

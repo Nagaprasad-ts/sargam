@@ -3,6 +3,8 @@ import AboutTheme from '@/components/home/AboutTheme';
 import EventsShowcase from '@/components/home/EventsShowcase';
 import GallerySection from '@/components/home/GallerySection';
 import Hero from '@/components/home/Hero';
+import Marquee from '@/components/home/Marquee';
+import MegaEvent from '@/components/home/MegaEvent';
 import RegisterCTA from '@/components/home/RegisterCTA';
 import StatsBar from '@/components/home/StatsBar';
 import Layout from '@/components/Layout';
@@ -16,6 +18,8 @@ export default function Home({ events }: HomeProps) {
             <Head title="Home" />
 
             <Hero events={events} />
+            <Marquee />
+            <MegaEvent />
             <AboutTheme />
             <StatsBar />
             <EventsShowcase events={events} />

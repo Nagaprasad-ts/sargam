@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('bulk_participants', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('bulk_registration_id')->constrained()->cascadeOnDelete();
+            $table->string('bulk_registration_id');
+            $table->foreign('bulk_registration_id')->references('display_id')->on('bulk_registrations')->cascadeOnDelete();
             $table->foreignId('event_id')->constrained()->restrictOnDelete();
             $table->string('name');
             $table->string('email')->nullable();

@@ -95,7 +95,7 @@ class MailToAll extends Page
     protected function primaryBulkParticipantEmails(): \Illuminate\Support\Collection
     {
         $primaryIds = BulkParticipant::query()
-            ->whereIn('bulk_registration_id', BulkRegistration::query()->where('payment_status', 'paid')->pluck('id'))
+            ->whereIn('bulk_registration_id', BulkRegistration::query()->where('payment_status', 'paid')->pluck('display_id'))
             ->selectRaw('MIN(id) as id')
             ->groupBy('bulk_registration_id', 'event_id')
             ->pluck('id');

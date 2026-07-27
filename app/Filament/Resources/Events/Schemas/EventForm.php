@@ -156,6 +156,7 @@ class EventForm
                                     ->url(),
 
                                 TextInput::make('max_participants')
+                                    ->label("Max Registrations")
                                     ->numeric()
                                     ->nullable(),
                             ]),

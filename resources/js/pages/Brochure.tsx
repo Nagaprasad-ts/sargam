@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react';
 import Layout from '@/components/Layout';
 import StatsStrip from '@/components/StatsStrip';
 import Button from '@/components/ui/Button';
-import { NEON_PALETTE, formatPrice } from '@/constants';
+import { CATEGORY_COLORS, DEFAULT_COLOR, formatPrice } from '@/constants';
 
 interface Category { id: number; name: string; }
 interface Event {
@@ -32,10 +32,10 @@ function typeLabel(event: Event): string {
 const GRADIENT_TEXT = 'bg-[linear-gradient(135deg,#FF8C00,#FFD700)] bg-clip-text text-transparent [-webkit-background-clip:text] [-webkit-text-fill-color:transparent]';
 
 export default function Brochure({ events, categories }: BrochureProps) {
-    const eventsByCategory = categories.map((cat, i) => ({
+    const eventsByCategory = categories.map((cat) => ({
         category: cat,
         events: events.filter(e => e.category_id === cat.id),
-        color: NEON_PALETTE[i % NEON_PALETTE.length],
+        color: CATEGORY_COLORS[cat.name] ?? DEFAULT_COLOR,
     })).filter(g => g.events.length > 0);
 
     return (

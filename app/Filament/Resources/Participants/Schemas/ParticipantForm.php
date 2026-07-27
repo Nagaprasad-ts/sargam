@@ -15,7 +15,7 @@ class ParticipantForm
         return $schema
             ->components([
                 Select::make('registration_id')
-                    ->relationship('registration', 'id')
+                    ->relationship('registration', 'display_id')
                     ->required()
                     ->searchable(),
 

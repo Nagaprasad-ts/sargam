@@ -22,7 +22,7 @@ class BulkParticipant extends Model
 
     public function bulkRegistration(): BelongsTo
     {
-        return $this->belongsTo(BulkRegistration::class);
+        return $this->belongsTo(BulkRegistration::class, 'bulk_registration_id', 'display_id');
     }
 
     public function event(): BelongsTo

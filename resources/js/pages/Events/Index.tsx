@@ -336,7 +336,7 @@ export default function Index({ events, categories }: { events: Event[]; categor
                 {/* Content — above mandala */}
                 <div className="relative z-[1]">
                     <motion.p
-                        className="font-cinzel mb-3 lowercase text-md tracking-widest text-pink"
+                        className="font-cinzel mb-3 lowercase text-md tracking-widest text-orange"
                         initial={{ opacity: 0, y: -16 }}
                         animate={{ opacity: 0.65, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}

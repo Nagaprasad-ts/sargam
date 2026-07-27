@@ -45,13 +45,13 @@ class EventRegistrationsWidget extends BaseWidget
                         // Headcount, not registration count — a group/duo registration is one
                         // row but carries several participants.
                         'paid_participants' => Participant::query()
-                            ->join('registrations', 'registrations.id', '=', 'participants.registration_id')
+                            ->join('registrations', 'registrations.display_id', '=', 'participants.registration_id')
                             ->whereColumn('registrations.event_id', 'events.id')
                             ->where('registrations.payment_status', 'paid')
                             ->selectRaw('count(participants.id)'),
 
                         'total_participants' => Participant::query()
-                            ->join('registrations', 'registrations.id', '=', 'participants.registration_id')
+                            ->join('registrations', 'registrations.display_id', '=', 'participants.registration_id')
                             ->whereColumn('registrations.event_id', 'events.id')
                             ->selectRaw('count(participants.id)'),
                     ])
